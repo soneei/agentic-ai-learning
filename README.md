@@ -61,7 +61,7 @@ When opening a new course task, first read [`NEW-TASK-CONTEXT.md`](./NEW-TASK-CO
 
 ## Current status
 
-The first five course modules covered so far have produced these engineering artifacts:
+The first six course modules covered so far have produced these engineering artifacts:
 
 - Direct Generation vs. Reflection
 - JSON Planning with branching decisions
@@ -72,7 +72,7 @@ The first five course modules covered so far have produced these engineering art
 - Planning with Code Execution
 - Code as Action with a restricted local executor
 
-Modules 1–5 covered so far are complete for the current course materials: Planning with Code Execution, Code as Action, component-level evaluation, multi-agent collaboration, communication patterns, communication contracts, validation gates, and baseline comparison have all been studied. The main concepts and small experiments are complete; the next session will finish the remaining course recap and integration checks before the full-course review.
+Modules 1–6 covered so far are complete for the current course materials: Planning with Code Execution, Code as Action, component-level evaluation, multi-agent collaboration, communication patterns, communication contracts, validation gates, and baseline comparison have all been studied. Module 7 is the next session; Module 8 remains not started.
 
 ## Harness map
 
@@ -158,10 +158,10 @@ The current verified scope is still educational and synthetic. Improving a compo
 
 ### Next session plan
 
-- Finish the remaining course material and confirm the exact module mapping.
-- Review Agentic Workflow Benefits: performance, parallelism, modularity, cost, latency, and coordination overhead.
-- Run a Module 1–5 full-course recap and a comprehensive knowledge check.
-- Reconcile README, PROGRESS, runnable artifacts, tests, and failure records.
+- Start Module 7 only; do not mix in Module 8.
+- Read the Module 7 source material and confirm its exact topic boundary.
+- Follow the fixed flow: bilingual understanding → knowledge check → smallest experiment → normal/failure tests → record results.
+- Update Module 7 separately rather than appending new material to Module 6.
 - Keep the long-term Agent Formation Research separate; do not start its experiment without an explicit transition.
 
 ## Current lesson: Code as Action

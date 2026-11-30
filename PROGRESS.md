@@ -2,9 +2,9 @@
 
 ## Overall
 
-- Current stage: Module 5 的 Tool Use / Code as Action 学习与最小实验已完成；Module 1–5 当前材料范围接近收尾，后续仍需完成 Component-level Evaluation 与课程剩余部分
-- Course progress: Module 1–5 已完成主要概念、实验、测试和回归；今天补充完成 Code as Action 的知识检查、正常/失败/安全边界和错误反馈重试演示
-- Modules done: Module 1 Introduction and agentic workflows；Module 2 Reflection；Module 3 Tool use；Module 4 Practical tips for building agents / Evaluation；Module 5 Patterns for highly autonomous agents
+- Current stage: Module 6 已完成今天的课程内容、知识检查和小型指标演示；明天进入 Module 7，不提前混入 Module 8
+- Course progress: Module 1–6 已完成当前材料对应的主要概念、实验和测试；Module 7–8 尚未开始
+- Modules done: Module 1 Introduction and agentic workflows；Module 2 Reflection；Module 3 Tool use；Module 4 Practical tips for building agents / Evaluation；Module 5 Patterns for highly autonomous agents；Module 6 Component-level evaluation、Multi-agent communication patterns、Benefits of Agentic Workflows
 - Small-test rule: 每个课程小节完成一个小测试；每次实验覆盖正常场景和失败场景；全部课程完成后再进入综合大工具项目
 - Final project direction: 业务研究与决策证据助手（暂定，使用虚拟数据）
 - Learning upgrade: 从单次生成、固定工具和 JSON 计划，升级到对象感知 Reflection、Tool Use Loop、component-level Evaluation、Research Agent、Code as Action、安全执行边界、multi-agent 评估和轻量 Agent Harness 原理
@@ -27,8 +27,10 @@
 | 2. Reflection design pattern | Done | `labs/01-direct-generation-vs-reflection/`；Direct Generation vs Reflection、object identification、criteria、chart workflow |
 | 3. Tool use | Done | `labs/03-tool-use-loop/`；四个工具、工具注册表、orchestrator、trace、15 个测试 |
 | 4. Practical tips for building agents | Done | `evaluations/`、`labs/04-research-agent/`；Evaluation、Error Analysis、component attribution、Research Agent、量化指标 |
-| 5. Patterns for highly autonomous agents | Done for current materials | `labs/02-json-planning/`、`labs/05-code-as-action/`、`labs/06-multi-agent-evaluation/`；Planning with Code Execution、Code as Action、Component-level Evaluation、communication patterns、Critic validation gate、single-agent baseline 与 multi-agent 回归对比 |
-| 6–8. 后续课程内容 | Next session | 今天完成当前材料中的 Component-level Evaluation、Multi-agent communication patterns 与 Benefits of Agentic Workflows；明天完成课程剩余内容、全课程回顾和综合知识检查 |
+| 5. Patterns for highly autonomous agents | Done | `labs/02-json-planning/`、`labs/05-code-as-action/`、`labs/06-multi-agent-evaluation/`；Planning with Code Execution、Code as Action、Critic validation gate、single-agent baseline 与 multi-agent 回归对比 |
+| 6. Component-level evaluation and agentic workflow benefits | Done (today) | Component-level Evaluation、gold-standard、Precision/Recall/F1、sequential/parallel/manager communication patterns、performance/parallelism/modularity；完成虚拟搜索结果指标演示与英文知识检查 |
+| 7. Next course section | Next session | 明天开始；先读取对应原文，按“理解→知识检查→最小实验→正常/失败测试”推进 |
+| 8. Final course section | Not started | Module 7 完成后再进入，不提前展开 |
 
 ### Module 5 first comparison result
 
@@ -75,7 +77,7 @@
 - Evaluation 目录 11 个测试通过
 - 测试过程中发现多个 `executor.py` 导致的模块导入冲突；修复后仍保留为工程失败记录，说明测试环境、导入路径、模块边界和命名空间也属于系统组件
 
-### Module 5: autonomous-agent patterns, completed for current materials
+### Module 5: autonomous-agent patterns, completed
 
 - 已理解 fixed-tool approach 的 brittle / inefficient 问题
 - 已理解 Planning with Code Execution：代码可以组合函数并直接表达多步计划
@@ -91,13 +93,22 @@
 - Agentic workflow benefits：better performance、parallelism、modularity；收益必须和成本、延迟、协调开销一起评估
 - 今天的英文知识检查已完成：能够解释组件评估边界，以及多 Agent 的角色分工、动态调度和风险
 
+### Module 6: component-level evaluation and workflow benefits
+
+- 已完成 Component-level Evaluation 的概念理解：整体评估成本高且噪声大，组件评估只测单个组件是否完成职责。
+- 已用虚拟搜索结果计算 Precision=66.7%、Recall=50.0%、F1=57.1%。
+- 已理解 gold-standard 是组件质量评估的参考集合；组件变好仍需端到端回归确认。
+- 已完成 Multi-agent communication patterns：sequential、parallel、manager-coordinated workflow。
+- 已完成 Agentic Workflow Benefits：better performance、parallelism、modularity，并讨论成本、延迟和协调风险。
+- 已完成英文知识检查：能解释线性流程、动态分派、并行任务与角色分工。
+
 ### Tomorrow's learning plan
 
-1. 读取课程剩余原文，确认课程模块边界和当前材料对应关系。
-2. 完成 Agentic Workflow Benefits 的综合知识检查：性能、并行化、模块化，以及与成本/延迟的权衡。
-3. 对照课程原文和现有实验，做一次 Module 1–5 全课程复盘，不把长期 Agent Formation 研究混入课程结论。
-4. 检查当前 artifacts、tests、failure records 和 README/PROGRESS 是否一致。
-5. 若课程材料确实已全部覆盖，形成一页课程总结和综合知识检查；未经用户确认，不提前启动长期研究实验。
+1. 进入 Module 7，不提前展开 Module 8。
+2. 先读取 Module 7 对应课程原文，确认该模块的具体主题和边界。
+3. 按固定顺序完成：中英理解 → 知识检查 → 最小实验 → 正常/失败测试 → 记录结果。
+4. 更新 Module 7 专属进度，不把新内容继续归入 Module 6。
+5. 课程主线仍优先，Agent Formation 长期研究暂不启动。
 
 ## Quantitative learning record
 
