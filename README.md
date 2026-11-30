@@ -8,6 +8,19 @@ This repository is more than a learning log. Each lesson aims to produce a small
 
 The project follows a learn-by-building loop. Every lesson connects a concept to a runnable experiment, a testable boundary, and a reusable artifact.
 
+The deeper goal is to learn the principles behind a lightweight **agent harness**: a runtime that connects models, tools, plans, execution boundaries, traces, evaluation, and safe stopping. The repository studies these principles first and only promotes an external design after a synthetic experiment, failure boundary, regression test, and explicit decision.
+
+## Navigation
+
+- [Current status](#current-status)
+- [Harness map](#harness-map)
+- [Five-minute learner path](#five-minute-learner-path)
+- [Verified results](#verified-results)
+- [Course artifacts](#course-artifacts)
+- [Course-first learning order](#course-first-learning-order)
+- [Public project discovery](#public-project-discovery)
+- [Safety and scope](#scope-and-safety)
+
 The learning path moves from individual design patterns to a verifiable research workflow:
 
 ```text
@@ -21,13 +34,34 @@ Understand a pattern
 
 The project is updated as new lessons, experiments, reusable components, and test results are completed. The public repository contains the engineering artifacts and their boundaries, not private study conversations or personal routines.
 
+## Course-first learning order
+
+The course remains the primary track. We will complete and review all eight course modules before promoting ideas from public projects into the main design or building the final integrated tool.
+
+```text
+Course modules 1–8
+→ full-course review and synthesis
+→ choose one or two validated extension ideas
+→ design a synthetic experiment
+→ test normal and failure boundaries
+→ run regression and compare evidence
+→ explicitly approve migration
+→ build original extensions
+```
+
+Public GitHub research is an **Easter-egg track**: it provides enjoyable context and optional inspiration, but it must not interrupt the course sequence or silently change the project architecture. Until Module 8 and the full-course review are complete, discovery items remain references or parked hypotheses.
+
 The central question is not “Can the model generate an answer?” but:
 
 > **Can the system plan, act, verify, fail safely, and improve?**
 
+## New task startup
+
+When opening a new course task, first read [`NEW-TASK-CONTEXT.md`](./NEW-TASK-CONTEXT.md). It defines the course boundary, bilingual learning workflow, experiment protocol, testing rules, GitHub safety rules, and current progress.
+
 ## Current status
 
-The first three course sections have produced these engineering artifacts:
+The first five course modules covered so far have produced these engineering artifacts:
 
 - Direct Generation vs. Reflection
 - JSON Planning with branching decisions
@@ -38,7 +72,97 @@ The first three course sections have produced these engineering artifacts:
 - Planning with Code Execution
 - Code as Action with a restricted local executor
 
-The current lesson is partially complete. The first half is finished; the second half will continue in the next study session.
+Modules 1–5 covered so far are complete for the current course materials: Planning with Code Execution, Code as Action, component-level evaluation, multi-agent collaboration, communication patterns, communication contracts, validation gates, and baseline comparison have all been studied. The main concepts and small experiments are complete; the next session will finish the remaining course recap and integration checks before the full-course review.
+
+## Harness map
+
+The current experiments already implement several harness principles:
+
+```text
+model decision
+    |
+    v
+plan or action representation
+    |
+    v
+orchestrator -> tool registry / controlled executor
+    |
+    v
+observation -> trace -> evaluation
+    |                    |
+    +--> safe stop        +--> component-level improvement
+```
+
+| Harness concern | Current project evidence | Status |
+|---|---|---|
+| Tool registration and routing | Lab 03 tool registry and orchestrator | Verified |
+| Structured planning | Lab 02 JSON planning | Verified |
+| Controlled execution | Lab 05 learning executor | Verified, not production sandbox |
+| Reflection and validation | Lab 01 and multi-agent Critic gate | Verified in synthetic tests |
+| Trace and stopping | Lab 03 trace and stop conditions | Verified |
+| Component-level evaluation | `evaluations/error_analyzer.py` | Verified |
+| Agent handoff contracts | Lab 06 Planner/Researcher/Critic/Synthesizer | Verified in current test set |
+| Pluggable model/provider boundary | aisuite-inspired candidate design | Not tested |
+| Everything-is-a-plugin architecture | DeepSeek Harness-inspired candidate design | Not tested |
+
+## Five-minute learner path
+
+1. Read [Module 5 notes](./notes/03-reflection-code-as-action-summary.md) for the Code as Action boundary.
+2. Run one focused lab, for example:
+
+   ```bash
+   PYTHONPATH="labs/05-code-as-action" python3 -m unittest discover -s labs/05-code-as-action -p 'test_*.py'
+   ```
+
+3. Read the failure and safety cases in the lab test file.
+4. Read [the multi-agent comparison](./labs/06-multi-agent-evaluation/COMPARISON-REPORT.txt).
+5. Inspect [PROGRESS.md](./PROGRESS.md) to see what is verified, experimental, or not started.
+
+This path is intentionally deterministic and dependency-light. It teaches the runtime principles before introducing external model APIs or a larger framework.
+
+## Verified results
+
+| Experiment | Evidence | Result |
+|---|---|---|
+| Code as Action | `labs/05-code-as-action/` | 4 tests passed; unsafe file access refused; runtime errors structured |
+| Error Analysis | `evaluations/` | 11 tests passed; expected blocks separated from unexpected failures |
+| Multi-agent v1 | `labs/06-multi-agent-evaluation/` | 40% success; did not beat baseline |
+| Multi-agent v2 | `labs/06-multi-agent-evaluation/COMPARISON-REPORT.txt` | 80% success, 0% unexpected failure, 6.6 average trace steps |
+
+The multi-agent result is evidence for this synthetic test set, not a universal benchmark. The added reliability came with higher coordination overhead.
+
+## Public project discovery
+
+This is a supplementary Easter-egg section, not a second curriculum. It records public ideas from Andrew Ng, Xingyao Wang, DeepSeek Harness, and other relevant projects so we can return to them later with better context.
+
+Current status of all external ideas:
+
+- **Reference only:** read, explained, and mapped to course concepts.
+- **Parked:** not part of the main implementation before the eight-module course review.
+- **Not adopted:** no external framework or architecture has been accepted as our production design.
+
+The discovery track may be discussed during a lesson when it helps understanding, but the next engineering action always follows the course material. See [the discovery track](./notes/github-discovery-track.md) and [the inspiration ledger](./notes/github-readme-optimization-plan.md).
+
+## Current lesson: Component-level evaluation and multi-agent communication
+
+Today we completed the following course concepts:
+
+- Component-level evaluation: isolate one component instead of repeatedly rerunning the entire workflow.
+- Gold-standard references for judging component output quality.
+- Precision, recall, and F1 for a small information-retrieval example.
+- Sequential, parallel, and manager-coordinated communication patterns.
+- The trade-off between flexibility, coordination overhead, latency, cost, and observability.
+- Agentic workflow benefits: better task performance, parallelism, and modularity.
+
+The current verified scope is still educational and synthetic. Improving a component does not prove that the whole system improved; end-to-end regression remains required.
+
+### Next session plan
+
+- Finish the remaining course material and confirm the exact module mapping.
+- Review Agentic Workflow Benefits: performance, parallelism, modularity, cost, latency, and coordination overhead.
+- Run a Module 1–5 full-course recap and a comprehensive knowledge check.
+- Reconcile README, PROGRESS, runnable artifacts, tests, and failure records.
+- Keep the long-term Agent Formation Research separate; do not start its experiment without an explicit transition.
 
 ## Current lesson: Code as Action
 
@@ -123,7 +247,11 @@ single tool
 | Research | [Research Agent](./labs/04-research-agent/) |
 | Code execution | [Code as Action](./labs/05-code-as-action/) |
 | Evaluation | [Error Analysis](./evaluations/) |
+| Error analysis study | [Component attribution and autonomy](./notes/04-error-analysis-and-autonomy.md) |
+| Multi-agent evaluation | [Baseline and team comparison](./labs/06-multi-agent-evaluation/) |
+| Harness / README plan | [Public project-inspired architecture plan](./notes/github-readme-optimization-plan.md) |
 | Lesson notes | [Reflection and Code as Action](./notes/03-reflection-code-as-action-summary.md) |
+| GitHub discovery | [Public-source research track](./notes/github-discovery-track.md) |
 
 ## Final project direction
 
