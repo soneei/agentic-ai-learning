@@ -72,7 +72,7 @@ The first six course modules covered so far have produced these engineering arti
 - Planning with Code Execution
 - Code as Action with a restricted local executor
 
-Modules 1–6 covered so far are complete for the current course materials: Planning with Code Execution, Code as Action, component-level evaluation, multi-agent collaboration, communication patterns, communication contracts, validation gates, and baseline comparison have all been studied. Module 7 is the next session; Module 8 remains not started.
+Modules 1–6 covered so far are complete for the current course materials. Module 6's engineering closure is complete: Manager workflow, failure boundaries, and end-to-end regression have been implemented and tested, and the user confirmed the module as Done. Module 7 is now in progress: today's scope covered the MCP core, while component optimization, model-selection intuition, and cost/latency remain for the next session. Module 8 remains not started.
 
 ## Harness map
 
@@ -143,26 +143,42 @@ Current status of all external ideas:
 
 The discovery track may be discussed during a lesson when it helps understanding, but the next engineering action always follows the course material. See [the discovery track](./notes/github-discovery-track.md) and [the inspiration ledger](./notes/github-readme-optimization-plan.md).
 
-## Current lesson: Component-level evaluation and multi-agent communication
+## Current lesson: Module 7 MCP and component optimization
 
-Today we completed the following course concepts:
+Today's Module 7 scope is complete for the MCP core, but Module 7 itself remains in progress.
 
-- Component-level evaluation: isolate one component instead of repeatedly rerunning the entire workflow.
-- Gold-standard references for judging component output quality.
-- Precision, recall, and F1 for a small information-retrieval example.
-- Sequential, parallel, and manager-coordinated communication patterns.
-- The trade-off between flexibility, coordination overhead, latency, cost, and observability.
-- Agentic workflow benefits: better task performance, parallelism, and modularity.
+### Today: MCP core
 
-The current verified scope is still educational and synthetic. Improving a component does not prove that the whole system improved; end-to-end regression remains required.
+- MCP (Model Context Protocol) standardizes how applications access external tools and data sources.
+- Without a shared standard, M applications integrating with N tools create repeated work close to `M × N`; with a shared protocol, the integration surface is approximately `M + N`.
+- An MCP Client is the application that wants to access tools and data.
+- An MCP Server wraps an external system and exposes standardized Resources and Tools.
+- A Resource primarily provides read-oriented context; a Tool is a callable function that may query data or change external state.
+- GitHub examples: fetch repository README content as a Resource; call a pull-request or issue function through a Tool.
+- MCP does not make the model smarter by itself. It standardizes access to context and actions.
+- The model may propose a Tool call, but the Client/Host must still govern permissions, parameter validation, confirmation, and execution.
 
-### Next session plan
+### Tomorrow: finish Module 7
 
-- Start Module 7 only; do not mix in Module 8.
-- Read the Module 7 source material and confirm its exact topic boundary.
-- Follow the fixed flow: bilingual understanding → knowledge check → smallest experiment → normal/failure tests → record results.
-- Update Module 7 separately rather than appending new material to Module 6.
-- Keep the long-term Agent Formation Research separate; do not start its experiment without an explicit transition.
+- Review today's MCP vocabulary and the Resource-versus-Tool boundary.
+- Learn how to tune non-LLM components such as Web Search, RAG retrieval, code execution, and speech/image models.
+- Connect component tuning to Module 6 evaluation: parameter changes must be judged with component-level and end-to-end evals.
+- Learn the five LLM optimization options: better prompts, few-shot examples, model choice, task decomposition/Reflection, and fine-tuning as a late option.
+- Use the PII-redaction example to build intuition about instruction following and model selection.
+- Learn to use personal evals, traces, component-wise evals, and end-to-end evals to compare performance, price, and speed.
+- Finish with cost and latency optimization for production workflows.
+
+Module 7 will be marked Done only after these remaining concepts are understood and, where appropriate, tested or recorded as a bounded experiment. Module 8 remains out of scope until then.
+
+### Closure result and next step
+
+- Manager checks intermediate results, retries only failed or insufficient tasks, and stops safely after a bounded retry.
+- End-to-end regression puts Sequential, Parallel, and Manager back into the same full task flow.
+- Normal-path quality is 66.7% for all three; Parallel reduces equivalent wait from 14s to 7s; Manager matches 7s but adds more coordination.
+- Manager uniquely recovers a one-time failure without rerunning successful independent tasks.
+- Module 6 is Done.
+- Module 7 is in progress: MCP core completed today; component optimization and production trade-offs remain for tomorrow.
+- Keep the long-term Agent Formation Research separate; do not start its experiment.
 
 ## Current lesson: Code as Action
 

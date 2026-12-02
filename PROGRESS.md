@@ -1,10 +1,43 @@
 # Learning progress
 
+## 今日完成：Module 7 MCP 核心（2026-12-02）
+
+> **今天完成 Module 7 的 MCP 主轴理解；不继续硬塞组件优化。明天接着完成剩余内容。**
+
+### 今日学习内容
+
+1. 完成 Module 6 → Module 7 的短衔接：Module 6 关注 workflow 如何评估和调度，Module 7 进一步讨论工具与数据如何标准化接入。
+2. 理解 MCP（Model Context Protocol）解决的核心痛点：没有统一标准时，M 个应用分别对接 N 个工具，重复工作量近似 `M × N`；采用统一协议后，工作量近似 `M + N`。
+3. 区分 MCP Client 与 MCP Server：Client 是想使用工具和数据的应用；Server 是把外部系统包装成 MCP 接口、暴露资源和工具的服务。
+4. 区分 MCP Resource 与 MCP Tool：Resource 主要提供上下文，通常由 Client 按资源标识读取；Tool 是可调用的函数接口，由模型提出调用请求，并由 Client 做权限与执行边界控制。
+5. 用 GitHub 例子走通两条路径：读取仓库 README 作为 Resource 并放入 LLM context；查询最新 Pull Request 作为 Tool 调用并生成摘要。
+6. 明确安全边界：MCP 不会让模型本体变聪明；模型可以提出 Tool 调用，但不应绕过 Client 的权限、参数校验和用户确认策略。
+
+### 今日暂不展开
+
+- 非 LLM 组件的具体调参；
+- LLM 组件的五种优化方法；
+- 模型选择直觉；
+- Agentic workflow 的成本与延迟优化。
+
+以上内容留到明天，不把“听过”误记成“学会并验证”。
+
+### 明日学习计划：完成 Module 7 剩余内容
+
+1. 先用 5–10 分钟回顾今天的 MCP：`M × N → M + N`、Client / Server、Resource / Tool。
+2. 学习非 LLM 组件优化：Web Search、RAG、Code Execution、Speech Recognition 等组件的参数、阈值和替换策略。
+3. 把非 LLM 组件优化与 Module 6 的 evaluation 衔接起来：调参数必须通过 component-level eval 判断是否真的变好。
+4. 学习 LLM 组件的五个优化旋钮：改 Prompt、Few-shot、更换模型、拆分任务/加入 Reflection、最后才考虑 Fine-tuning。
+5. 用 PII 脱敏例子理解模型能力差异、指令遵循和模型选择直觉。
+6. 学习如何用个人 evals、traces、component-wise eval 和 end-to-end eval 校准模型选择。
+7. 最后学习生产环境中的成本与延迟优化；完成一个中英知识检查，必要时再设计最小实验。
+8. Module 7 全部内容完成并经用户确认后，才更新为 Done；Module 8 不提前开始。
+
 ## Overall
 
-- Current stage: Module 6 已完成今天的课程内容、知识检查和小型指标演示；明天进入 Module 7，不提前混入 Module 8
-- Course progress: Module 1–6 已完成当前材料对应的主要概念、实验和测试；Module 7–8 尚未开始
-- Modules done: Module 1 Introduction and agentic workflows；Module 2 Reflection；Module 3 Tool use；Module 4 Practical tips for building agents / Evaluation；Module 5 Patterns for highly autonomous agents；Module 6 Component-level evaluation、Multi-agent communication patterns、Benefits of Agentic Workflows
+- Current stage: Module 7 进行中；今天完成 MCP 核心，明天完成组件优化、模型选择、成本与延迟，不提前混入 Module 8
+- Course progress: Module 1–6 已完成当前材料对应的主要概念、实验和测试；Module 7 已完成 MCP 核心理解；Module 8 尚未开始
+- Modules done: Module 1 Introduction and agentic workflows；Module 2 Reflection；Module 3 Tool use；Module 4 Practical tips for building agents / Evaluation；Module 5 Patterns for highly autonomous agents；Module 6 Component-level evaluation and agentic workflow benefits
 - Small-test rule: 每个课程小节完成一个小测试；每次实验覆盖正常场景和失败场景；全部课程完成后再进入综合大工具项目
 - Final project direction: 业务研究与决策证据助手（暂定，使用虚拟数据）
 - Learning upgrade: 从单次生成、固定工具和 JSON 计划，升级到对象感知 Reflection、Tool Use Loop、component-level Evaluation、Research Agent、Code as Action、安全执行边界、multi-agent 评估和轻量 Agent Harness 原理
@@ -17,7 +50,7 @@
 - Project goal: learn by building reliable, reusable agentic systems through small, testable experiments
 - Project promise: every lesson should leave a runnable artifact, a test boundary, a failure record, and a reusable learning path
 - Learning scope: agent design patterns, planning, tool use, reflection, evaluation, controlled execution, and multi-agent systems
-- Last updated: 2026-11-30 18:30
+- Last updated: 2026-12-02 17:50
 
 ## Course modules
 
@@ -28,9 +61,9 @@
 | 3. Tool use | Done | `labs/03-tool-use-loop/`；四个工具、工具注册表、orchestrator、trace、15 个测试 |
 | 4. Practical tips for building agents | Done | `evaluations/`、`labs/04-research-agent/`；Evaluation、Error Analysis、component attribution、Research Agent、量化指标 |
 | 5. Patterns for highly autonomous agents | Done | `labs/02-json-planning/`、`labs/05-code-as-action/`、`labs/06-multi-agent-evaluation/`；Planning with Code Execution、Code as Action、Critic validation gate、single-agent baseline 与 multi-agent 回归对比 |
-| 6. Component-level evaluation and agentic workflow benefits | Done (today) | Component-level Evaluation、gold-standard、Precision/Recall/F1、sequential/parallel/manager communication patterns、performance/parallelism/modularity；完成虚拟搜索结果指标演示与英文知识检查 |
-| 7. Next course section | Next session | 明天开始；先读取对应原文，按“理解→知识检查→最小实验→正常/失败测试”推进 |
-| 8. Final course section | Not started | Module 7 完成后再进入，不提前展开 |
+| 6. Component-level evaluation and agentic workflow benefits | Done | Component-level Evaluation、gold-standard、Precision/Recall/F1、Sequential/Parallel/Manager、正常/失败/边界测试、Manager Workflow、end-to-end regression；19 个 Module 6 测试通过 |
+| 7. MCP and component optimization | In progress | 今天完成 MCP、Client/Server、Resource/Tool 和 GitHub 路径；明天继续非 LLM 组件、LLM 优化、模型选择、成本与延迟 |
+| 8. Final course section | Not started | Module 7 全部完成并确认后再进入，不提前展开 |
 
 ### Module 5 first comparison result
 
@@ -93,22 +126,29 @@
 - Agentic workflow benefits：better performance、parallelism、modularity；收益必须和成本、延迟、协调开销一起评估
 - 今天的英文知识检查已完成：能够解释组件评估边界，以及多 Agent 的角色分工、动态调度和风险
 
-### Module 6: component-level evaluation and workflow benefits
+### Module 6: component-level evaluation and workflow benefits（Done）
 
 - 已完成 Component-level Evaluation 的概念理解：整体评估成本高且噪声大，组件评估只测单个组件是否完成职责。
 - 已用虚拟搜索结果计算 Precision=66.7%、Recall=50.0%、F1=57.1%。
 - 已理解 gold-standard 是组件质量评估的参考集合；组件变好仍需端到端回归确认。
-- 已完成 Multi-agent communication patterns：sequential、parallel、manager-coordinated workflow。
-- 已完成 Agentic Workflow Benefits：better performance、parallelism、modularity，并讨论成本、延迟和协调风险。
+- 已完成 Multi-agent communication patterns 的概念学习：sequential、parallel、manager-coordinated workflow；**尚未完成对应的最小实验闭环**。
+- 已完成 Agentic Workflow Benefits 的概念学习：better performance、parallelism、modularity，以及成本、延迟和协调风险；**尚未完成可运行验证和对照测试**。
 - 已完成英文知识检查：能解释线性流程、动态分派、并行任务与角色分工。
+- 已实现并测试 Sequential vs Parallel 最小实验：相同三项独立任务、相同模拟数据和耗时；正常路径两者质量均为 6/9=66.7%，Sequential 等效等待 14s、Parallel 7s；Parallel 增加 1 个合成协调开销单位。
+- 已覆盖失败路径：客单价任务失败时，两种模式均保留榜单和新闻的 4 个有效结果；Parallel 需要额外处理 partial-result merge。未知 Manager 模式会被拒绝。
+- 已完成 Manager Workflow 实验：Manager 会检查中间结果，只重试失败或质量不足的任务，并在 `max_retries=1` 后安全停止；覆盖正常、可恢复失败、质量不足和永久失败边界。
+- 已完成真正的 end-to-end regression：同一任务、同一合成 fixture 下比较 Sequential、Parallel、Manager；正常路径质量均 66.7%，Parallel 等效等待 7s，Manager 保持 7s 但协调开销更高；Manager 能恢复一次性失败并避免重跑成功任务。
+- Module 6 工程实验闭环完成，用户已确认标记 Done；Module 7 明天开始。
+- Module 6 结论：局部通信模式改进没有改变当前合成 fixture 的正常路径质量；Parallel 将等效等待从 14s 降至 7s；Manager 在增加协调开销的前提下，能只重试失败节点并对永久失败安全停止。
 
-### Tomorrow's learning plan
+### Next learning plan
 
-1. 进入 Module 7，不提前展开 Module 8。
-2. 先读取 Module 7 对应课程原文，确认该模块的具体主题和边界。
-3. 按固定顺序完成：中英理解 → 知识检查 → 最小实验 → 正常/失败测试 → 记录结果。
-4. 更新 Module 7 专属进度，不把新内容继续归入 Module 6。
-5. 课程主线仍优先，Agent Formation 长期研究暂不启动。
+1. 明天先用 5–10 分钟巩固今天的 MCP：`M × N → M + N`、Client / Server、Resource / Tool。
+2. 学习非 LLM 组件优化，并连接 Module 6 的 component-level evaluation：调参后必须用 eval 判断是否真的变好。
+3. 学习 LLM 组件五个优化旋钮：Prompt、Few-shot、换模型、拆任务/Reflection、最后 Fine-tuning。
+4. 用 PII 脱敏例子理解模型指令遵循差异，并学习用个人 evals、traces、component-wise eval 和 end-to-end eval 建立模型选择直觉。
+5. 学习生产环境中的成本与延迟优化；完成中英知识检查，必要时再设计最小实验。
+6. Module 7 全部内容完成并经用户确认后才标记 Done；Module 8 仍不提前展开，Agent Formation 继续保持独立。
 
 ## Quantitative learning record
 
@@ -158,10 +198,11 @@ model boundary
 
 ## Next actions
 
-1. 下一次开始 Module 6；先读取对应课程材料，再确定概念、测试集和实验边界。
-2. 按顺序完成 Module 6、7、8，不因 GitHub 彩蛋提前切换到外部启发迁移。
-3. 保留 Module 5 的 multi-agent 结果：当前小型合成集上可靠性超过 baseline，但协调开销更高，不能作为普适默认方案。
-3. 每个后续实验继续记录：case count、denominator、failure rate、component attribution、severity、repair、regression result。
-4. 继续保持 RestrictedExecutor 学习版边界，不扩展成生产级 Sandbox。
-5. Module 6–8 逐一学习并留下可运行 artifact；未学习的模块不提前标记 Done。
-6. 全部课程完成后，再启动“业务研究与决策证据助手”综合大工具项目。
+1. 明天先巩固 MCP，再完成 Module 7 剩余的非 LLM 组件优化、LLM 优化旋钮、模型选择直觉、成本与延迟。
+2. 每个新概念继续按中英理解 → 知识检查 → 必要时最小实验推进；不把概念听过直接记为模块 Done。
+3. 每天学习收尾时同步更新 PROGRESS、README、CHANGELOG，并将可公开的概念、测试、报告和边界记录提交 GitHub；不上传私密对话、个人资料或课程完整转写。
+4. 保留 Module 5 的 multi-agent 结果：当前小型合成集上可靠性超过 baseline，但协调开销更高，不能作为普适默认方案。
+5. 每个后续实验继续记录：case count、denominator、failure rate、component attribution、severity、repair、regression result。
+6. 继续保持 RestrictedExecutor 学习版边界，不扩展成生产级 Sandbox。
+6. Module 6–8 逐一学习并留下可运行 artifact；未学习的模块不提前标记 Done。
+7. 全部课程完成后，再启动“业务研究与决策证据助手”综合大工具项目。
