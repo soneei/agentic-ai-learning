@@ -1,0 +1,36 @@
+Module 7 WebSearch Component Optimization Report
+
+Scope
+-----
+A deterministic synthetic experiment isolates one WebSearch parameter: top_k.
+The query, search provider, time range, gold-standard, fixture data, and
+summarization assumptions remain fixed.
+
+Gold-standard
+-------------
+Six accepted sources: source_a ... source_f.
+
+Results
+-------
+Top-k=4:  TP=4, Precision=100.0%, Recall=66.7%, F1=80.0%, noise=0
+Top-k=10: TP=4, Precision=40.0%, Recall=66.7%, F1=50.0%, noise=6
+Top-k=20: TP=6, Precision=30.0%, Recall=100.0%, F1=46.2%, noise=14
+
+End-to-end regression
+---------------------
+The same synthetic search outputs are passed through a fixed downstream
+summary stage. Top-k=20 covers all six accepted facts but introduces more
+noise and latency units than Top-k=4. Component recall improvement therefore
+does not automatically imply better end-to-end output.
+
+Conclusion
+----------
+There is no universally best top_k. Select it against the task objective:
+precision-sensitive tasks may prefer a narrow result set; coverage-sensitive
+tasks may accept more noise for higher recall. Component-level evaluation is
+for fast tuning; end-to-end regression is required before adoption.
+
+Boundary
+--------
+This is a deterministic educational fixture, not evidence about a real search
+provider or real Xiamen coffee sources.

@@ -72,7 +72,7 @@ The first six course modules covered so far have produced these engineering arti
 - Planning with Code Execution
 - Code as Action with a restricted local executor
 
-Modules 1–6 covered so far are complete for the current course materials. Module 6's engineering closure is complete: Manager workflow, failure boundaries, and end-to-end regression have been implemented and tested, and the user confirmed the module as Done. Module 7 is now in progress: today's scope covered the MCP core, while component optimization, model-selection intuition, and cost/latency remain for the next session. Module 8 remains not started.
+Modules 1–6 covered so far are complete for the current course materials. Module 6's engineering closure is complete: Manager workflow, failure boundaries, and end-to-end regression have been implemented and tested, and the user confirmed the module as Done. Module 7 is now in progress: MCP core and the deterministic WebSearch component-optimization experiment are complete; LLM optimization, model-selection evaluation, and cost/latency trade-offs are now being completed. Module 8 remains not started.
 
 ## Harness map
 
@@ -158,17 +158,15 @@ Today's Module 7 scope is complete for the MCP core, but Module 7 itself remains
 - MCP does not make the model smarter by itself. It standardizes access to context and actions.
 - The model may propose a Tool call, but the Client/Host must still govern permissions, parameter validation, confirmation, and execution.
 
-### Tomorrow: finish Module 7
+### Module 7 completion scope
 
-- Review today's MCP vocabulary and the Resource-versus-Tool boundary.
-- Learn how to tune non-LLM components such as Web Search, RAG retrieval, code execution, and speech/image models.
-- Connect component tuning to Module 6 evaluation: parameter changes must be judged with component-level and end-to-end evals.
-- Learn the five LLM optimization options: better prompts, few-shot examples, model choice, task decomposition/Reflection, and fine-tuning as a late option.
-- Use the PII-redaction example to build intuition about instruction following and model selection.
-- Learn to use personal evals, traces, component-wise evals, and end-to-end evals to compare performance, price, and speed.
-- Finish with cost and latency optimization for production workflows.
+- MCP vocabulary and the Resource-versus-Tool boundary are complete.
+- Non-LLM optimization is represented by a deterministic WebSearch experiment: vary one `top_k` parameter, compare Precision/Recall/F1, then run a bounded end-to-end regression.
+- The five LLM optimization options are recorded in their practical order: improve prompts, add few-shot examples, choose a better-suited model, decompose the task or add Reflection, and consider fine-tuning only when the earlier options are insufficient.
+- Model selection must use personal evals, traces, component-wise evals, and end-to-end evals rather than model reputation alone; the PII-redaction example illustrates instruction-following differences.
+- Production optimization separates quality from operational efficiency: establish quality first, then reduce latency and cost without violating the quality gate.
 
-Module 7 will be marked Done only after these remaining concepts are understood and, where appropriate, tested or recorded as a bounded experiment. Module 8 remains out of scope until then.
+Module 7 will be marked Done only after the remaining concepts are understood, recorded, and checked against the project’s test and documentation boundaries. Module 8 remains out of scope until then.
 
 ### Closure result and next step
 

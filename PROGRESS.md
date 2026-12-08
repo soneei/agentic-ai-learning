@@ -35,8 +35,8 @@
 
 ## Overall
 
-- Current stage: Module 7 进行中；今天完成 MCP 核心，明天完成组件优化、模型选择、成本与延迟，不提前混入 Module 8
-- Course progress: Module 1–6 已完成当前材料对应的主要概念、实验和测试；Module 7 已完成 MCP 核心理解；Module 8 尚未开始
+- Current stage: Module 7 收尾中；MCP 核心和 WebSearch 组件优化实验已完成，正在完成 LLM 优化、模型选择评估、成本与延迟，不提前混入 Module 8
+- Course progress: Module 1–6 已完成当前材料对应的主要概念、实验和测试；Module 7 已完成 MCP 和 WebSearch 组件优化实验，LLM 优化、模型选择评估、成本与延迟正在收尾；Module 8 尚未开始
 - Modules done: Module 1 Introduction and agentic workflows；Module 2 Reflection；Module 3 Tool use；Module 4 Practical tips for building agents / Evaluation；Module 5 Patterns for highly autonomous agents；Module 6 Component-level evaluation and agentic workflow benefits
 - Small-test rule: 每个课程小节完成一个小测试；每次实验覆盖正常场景和失败场景；全部课程完成后再进入综合大工具项目
 - Final project direction: 业务研究与决策证据助手（暂定，使用虚拟数据）
@@ -62,7 +62,7 @@
 | 4. Practical tips for building agents | Done | `evaluations/`、`labs/04-research-agent/`；Evaluation、Error Analysis、component attribution、Research Agent、量化指标 |
 | 5. Patterns for highly autonomous agents | Done | `labs/02-json-planning/`、`labs/05-code-as-action/`、`labs/06-multi-agent-evaluation/`；Planning with Code Execution、Code as Action、Critic validation gate、single-agent baseline 与 multi-agent 回归对比 |
 | 6. Component-level evaluation and agentic workflow benefits | Done | Component-level Evaluation、gold-standard、Precision/Recall/F1、Sequential/Parallel/Manager、正常/失败/边界测试、Manager Workflow、end-to-end regression；19 个 Module 6 测试通过 |
-| 7. MCP and component optimization | In progress | 今天完成 MCP、Client/Server、Resource/Tool 和 GitHub 路径；明天继续非 LLM 组件、LLM 优化、模型选择、成本与延迟 |
+| 7. MCP and component optimization | In progress | MCP 已完成；WebSearch `top_k` 组件优化实验和 5 个测试已完成；LLM 五种优化方法、模型选择评估、成本与延迟正在收尾 |
 | 8. Final course section | Not started | Module 7 全部完成并确认后再进入，不提前展开 |
 
 ### Module 5 first comparison result
@@ -141,14 +141,13 @@
 - Module 6 工程实验闭环完成，用户已确认标记 Done；Module 7 明天开始。
 - Module 6 结论：局部通信模式改进没有改变当前合成 fixture 的正常路径质量；Parallel 将等效等待从 14s 降至 7s；Manager 在增加协调开销的前提下，能只重试失败节点并对永久失败安全停止。
 
-### Next learning plan
+### Module 7 收尾计划
 
-1. 明天先用 5–10 分钟巩固今天的 MCP：`M × N → M + N`、Client / Server、Resource / Tool。
-2. 学习非 LLM 组件优化，并连接 Module 6 的 component-level evaluation：调参后必须用 eval 判断是否真的变好。
-3. 学习 LLM 组件五个优化旋钮：Prompt、Few-shot、换模型、拆任务/Reflection、最后 Fine-tuning。
-4. 用 PII 脱敏例子理解模型指令遵循差异，并学习用个人 evals、traces、component-wise eval 和 end-to-end eval 建立模型选择直觉。
-5. 学习生产环境中的成本与延迟优化；完成中英知识检查，必要时再设计最小实验。
-6. Module 7 全部内容完成并经用户确认后才标记 Done；Module 8 仍不提前展开，Agent Formation 继续保持独立。
+1. 完成 LLM 组件五种优化方法：Prompt、Few-shot、换模型、拆任务/Reflection、最后 Fine-tuning。
+2. 完成模型选择与评估：用 PII 脱敏案例理解 instruction following，并结合 personal evals、traces、component-level eval 和 end-to-end eval 做判断。
+3. 完成成本与延迟优化：先守住质量门槛，再优化调用次数、token、并行度、缓存和模型路由。
+4. 更新 README、PROGRESS、CHANGELOG，运行 Module 7 与全仓库测试。
+5. 提交并推送 GitHub；用户确认后才将 Module 7 标记为 Done。Module 8 不提前展开，Agent Formation 继续保持独立。
 
 ## Quantitative learning record
 

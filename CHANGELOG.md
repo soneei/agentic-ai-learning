@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-08
+
+- 继续完成 Module 7。新增 `labs/07-mcp-and-component-optimization/` 的确定性 WebSearch 组件优化实验。
+- 固定查询、搜索引擎、时间范围、Gold-standard 和后续摘要流程，只改变 `top_k`；5 个测试全部通过。
+- 实验结果：`top_k=4` 的 Precision/Recall/F1 为 100.0%/66.7%/80.0%；`top_k=10` 为 40.0%/66.7%/50.0%；`top_k=20` 为 30.0%/100.0%/46.2%。
+- 记录结论：更高 Recall 不自动代表更好的端到端结果；Top-k 增大同时带来噪声和延迟，必须继续做 end-to-end regression。
+- 完善 Module 7 的 README 与 PROGRESS 收尾计划：继续记录 LLM 五种优化方法、模型选择评估、成本与延迟权衡；不提前开始 Module 8。
+
 ## 2026-12-02
 
 - 开始 Module 7，按课程原文确认本模块范围：多智能体通信模式（已由 Module 6 覆盖）、MCP、非 LLM 组件优化、LLM 组件优化、模型选择直觉，以及成本与延迟优化。
