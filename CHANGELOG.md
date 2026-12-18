@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- 新增 `INTERVIEW-PORTFOLIO.md`：面试导向的 Agent 工程作品集，采用案例叙事、数据证据、失败修复和面试问答结构。
+- README 增加 Interview Portfolio 与 Engineering Portfolio 双入口，区分面试阅读路径和详细工程证据。
 - 八课课程主线已完成（Module 1–7 已有概念、实验、测试和复习记录；Module 8 尚未开始）。
 - 新增 `PORTFOLIO.md`，把 Reflection、Planning、Tool Use、Code as Action、Evaluation、Multi-agent、MCP 和组件优化整理为 Agent 工程能力矩阵。
 - README 新增作品集入口，明确项目主张、系统链路、可复现证据、失败与安全边界、限制条件和运行方式。
