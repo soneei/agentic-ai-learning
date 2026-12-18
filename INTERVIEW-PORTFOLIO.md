@@ -176,7 +176,20 @@ Top-k  Precision  Recall  F1
 
 **Evidence:** [`labs/07-mcp-and-component-optimization/`](./labs/07-mcp-and-component-optimization/)
 
-## 05. My engineering method
+## 05. Business decision layer
+
+Architecture quality is necessary but not sufficient. I translate technical evidence into a decision model:
+
+- per-item cost is split into inference, tool calls, human review, and rework/risk;
+- the Case D failure is translated into rework cost, not only a 20-point success-rate gap;
+- `top_k` is chosen from the relative cost of missed cases versus false positives, not F1 alone;
+- break-even volume can justify not building the system.
+
+The current business-layer page uses explicit placeholder parameters. It is a reusable calculation template, not a measured production benchmark. Several decisive denominators belong to operations, compliance, incident records, and finance rather than the model team.
+
+**Evidence:** [`notes/agent-capability-proof.html`](./notes/agent-capability-proof.html) · [`notes/xhs/`](./notes/xhs/)
+
+## 06. My engineering method
 
 ```text
 1. Define the output
@@ -191,7 +204,7 @@ Top-k  Precision  Recall  F1
 10. Stop safely when evidence is insufficient
 ```
 
-## 06. What this portfolio proves
+## 07. What this portfolio proves
 
 This portfolio demonstrates practical capability in:
 
@@ -208,7 +221,7 @@ This portfolio demonstrates practical capability in:
 - quality, latency, cost, and coordination trade-offs;
 - communicating limitations without overselling results.
 
-## 07. What it does not claim
+## 08. What it does not claim
 
 - Synthetic fixtures are not production benchmarks.
 - The learning executor is not a secure production sandbox.
@@ -216,7 +229,7 @@ This portfolio demonstrates practical capability in:
 - A multi-agent improvement on one test set is not a universal result.
 - Passing tests does not eliminate the need for monitoring and real-world evaluation.
 
-## 08. How to review it in an interview
+## 09. How to review it in an interview
 
 A reviewer can start here:
 
@@ -227,7 +240,7 @@ A reviewer can start here:
 5. Open the WebSearch report to see component metrics and end-to-end limits.
 6. Run the focused test commands in the lab READMEs.
 
-## 09. Interview conversation starters
+## 10. Interview conversation starters
 
 ### Why not just use a larger model?
 

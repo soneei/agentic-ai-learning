@@ -1,8 +1,8 @@
 # Learning progress
 
-## 今日完成：Module 7 MCP 核心（2026-12-02）
+## 最新状态：Module 7 已完成，Module 8 未开始（2026-12-18）
 
-> **今天完成 Module 7 的 MCP 主轴理解；不继续硬塞组件优化。明天接着完成剩余内容。**
+> **Module 1–7 已完成当前课程材料对应的概念、实验、测试、复习和文档闭环；今天进入作品集整理。Module 8 尚未学习，不提前标记完成。**
 
 ### 今日学习内容
 
@@ -13,25 +13,22 @@
 5. 用 GitHub 例子走通两条路径：读取仓库 README 作为 Resource 并放入 LLM context；查询最新 Pull Request 作为 Tool 调用并生成摘要。
 6. 明确安全边界：MCP 不会让模型本体变聪明；模型可以提出 Tool 调用，但不应绕过 Client 的权限、参数校验和用户确认策略。
 
-### 今日暂不展开
+### Module 7 已完成内容
 
-- 非 LLM 组件的具体调参；
-- LLM 组件的五种优化方法；
-- 模型选择直觉；
-- Agentic workflow 的成本与延迟优化。
+- 非 LLM 组件优化：固定查询、Gold-standard、时间范围和下游摘要流程，只改变 `top_k`。
+- LLM 五种优化方法：Prompt、Few-shot、模型选择、任务拆解/Reflection、Fine-tuning。
+- 模型选择：用 personal evals、traces、component-wise eval 和 end-to-end eval 判断，不以模型声誉替代证据。
+- 成本与延迟：先守质量门槛，再优化调用次数、token、并行度、缓存和模型路由。
+- 作品集业务层：把技术失败翻译成返工成本、漏检/误报单价和盈亏平衡点；示例参数明确标注为占位值。
 
-以上内容留到明天，不把“听过”误记成“学会并验证”。
+以上内容均已记录到对应笔记、实验报告和作品集页面；Module 8 仍未开始。
 
-### 明日学习计划：完成 Module 7 剩余内容
+### 后续计划：进入作品集整理，不提前展开 Module 8
 
-1. 先用 5–10 分钟回顾今天的 MCP：`M × N → M + N`、Client / Server、Resource / Tool。
-2. 学习非 LLM 组件优化：Web Search、RAG、Code Execution、Speech Recognition 等组件的参数、阈值和替换策略。
-3. 把非 LLM 组件优化与 Module 6 的 evaluation 衔接起来：调参数必须通过 component-level eval 判断是否真的变好。
-4. 学习 LLM 组件的五个优化旋钮：改 Prompt、Few-shot、更换模型、拆分任务/加入 Reflection、最后才考虑 Fine-tuning。
-5. 用 PII 脱敏例子理解模型能力差异、指令遵循和模型选择直觉。
-6. 学习如何用个人 evals、traces、component-wise eval 和 end-to-end eval 校准模型选择。
-7. 最后学习生产环境中的成本与延迟优化；完成一个中英知识检查，必要时再设计最小实验。
-8. Module 7 全部内容完成并经用户确认后，才更新为 Done；Module 8 不提前开始。
+1. 作品集入口与主页叙事保持一致：先 non-claims，再展示 Case D 失败→归因→修正与业务成本。
+2. 将业务层章节的示例参数替换为实测值前，保留“待测”状态，不把占位数字当作真实收益。
+3. 运行 Module 1–7 的逐目录测试，并保存测试分母、失败归因和网络推送结果。
+4. Module 8 单独学习；在 Module 8 和全课程复盘完成前，不迁移外部框架或启动综合大工具。
 
 ## Overall
 
@@ -44,14 +41,14 @@
 - Learning upgrade: 从单次生成、固定工具和 JSON 计划，升级到对象感知 Reflection、Tool Use Loop、component-level Evaluation、Research Agent、Code as Action、安全执行边界、multi-agent 评估和轻量 Agent Harness 原理
 - GitHub practice: 研究优秀开源工程中的 README、架构、工具注册、测试和错误处理结构，不复制课程原文或私有数据；公开 GitHub 惊喜先登记为候选输入，必须经用户确认、合成实验和回归测试后才能迁移
 - Discovery track: 已确认课程中的 Xin Yao Wang 对应公开作者 Xingyao Wang（GitHub: `xingyaoww`）；建立 `notes/github-discovery-track.md`
-- Current focus: 下一次从 Module 6 开始，严格按课程主线完成 Module 6–8；Harness 只作为跨课程的理解框架，不提前做平台化迁移。当前改进版 multi-agent 在小型合成集上超过 baseline，但暂不把它视为普适默认方案，也不推进生产级 Sandbox
+- Current focus: Module 1–7 已完成，当前进行作品集整理与证据收口；Module 8 尚未开始。Harness 只作为跨课程的理解框架，不提前做平台化迁移。当前改进版 multi-agent 在小型合成集上超过 baseline，但暂不把它视为普适默认方案，也不推进生产级 Sandbox
 - Course-first boundary: 八节课程和整体复盘完成前，Andrew Ng、Xingyao Wang、DeepSeek Harness 等公开项目只作为“惊喜彩蛋”和参考资料，不改变主项目架构、不新增迁移实验
 - Post-course gate: Module 8 完成后，先做全课程总结，再由用户确认候选启发；只有通过虚拟数据、失败边界、回归测试和证据比较，才允许纳入正式项目
 
 - Project goal: learn by building reliable, reusable agentic systems through small, testable experiments
 - Project promise: every lesson should leave a runnable artifact, a test boundary, a failure record, and a reusable learning path
 - Learning scope: agent design patterns, planning, tool use, reflection, evaluation, controlled execution, and multi-agent systems
-- Last updated: 2026-12-18 15:55
+- Last updated: 2026-12-18 16:55
 
 ## Course modules
 
@@ -139,16 +136,25 @@
 - 已覆盖失败路径：客单价任务失败时，两种模式均保留榜单和新闻的 4 个有效结果；Parallel 需要额外处理 partial-result merge。未知 Manager 模式会被拒绝。
 - 已完成 Manager Workflow 实验：Manager 会检查中间结果，只重试失败或质量不足的任务，并在 `max_retries=1` 后安全停止；覆盖正常、可恢复失败、质量不足和永久失败边界。
 - 已完成真正的 end-to-end regression：同一任务、同一合成 fixture 下比较 Sequential、Parallel、Manager；正常路径质量均 66.7%，Parallel 等效等待 7s，Manager 保持 7s 但协调开销更高；Manager 能恢复一次性失败并避免重跑成功任务。
-- Module 6 工程实验闭环完成，用户已确认标记 Done；Module 7 明天开始。
+- Module 6 工程实验闭环完成，用户已确认标记 Done；随后完成 Module 7。
 - Module 6 结论：局部通信模式改进没有改变当前合成 fixture 的正常路径质量；Parallel 将等效等待从 14s 降至 7s；Manager 在增加协调开销的前提下，能只重试失败节点并对永久失败安全停止。
 
-### Module 7 收尾计划
+### Module 7 完成记录
 
-1. 完成 LLM 组件五种优化方法：Prompt、Few-shot、换模型、拆任务/Reflection、最后 Fine-tuning。
-2. 完成模型选择与评估：用 PII 脱敏案例理解 instruction following，并结合 personal evals、traces、component-level eval 和 end-to-end eval 做判断。
-3. 完成成本与延迟优化：先守住质量门槛，再优化调用次数、token、并行度、缓存和模型路由。
-4. 更新 README、PROGRESS、CHANGELOG，运行 Module 7 与全仓库测试。
-5. 提交并推送 GitHub；用户确认后才将 Module 7 标记为 Done。Module 8 不提前展开，Agent Formation 继续保持独立。
+- MCP 核心：`M × N → M + N`、Client / Server、Resource / Tool、`Model proposes → Client governs → Server executes`。
+- 非 LLM 组件：固定查询、Gold-standard、时间范围和摘要流程，只改变 `top_k`；5 个测试通过。
+- 实验结果：`top_k=4` 为 P/R/F1 `100.0%/66.7%/80.0%`；`top_k=10` 为 `40.0%/66.7%/50.0%`；`top_k=20` 为 `30.0%/100.0%/46.2%`。
+- LLM 优化：Prompt、Few-shot、模型选择、任务拆解/Reflection、Fine-tuning；模型选择需 personal evals、traces、component-wise eval 和 end-to-end eval。
+- 成本与延迟：质量门槛优先，再优化 token、调用次数、并行度、缓存和路由。
+- 作品集业务层：单条成本四池、Case D 返工成本、Case F 漏检/误报单价、828 单盈亏平衡；占位参数已明确标注，不宣称真实业务收益。
+- Module 7 已完成当前材料对应的工程闭环并标记 Done；Module 8 尚未开始。
+
+### 作品集整理计划
+
+1. 维护作品集主页、README 与业务层图片版的内容一致性。
+2. 将参数台账中的占位值替换为实测值前，先补齐业务侧数据来源与分母。
+3. 运行全量测试并记录通过数、失败归因和推送状态。
+4. Module 8 单独学习；Agent Formation 继续保持独立。
 
 ## Quantitative learning record
 
@@ -198,11 +204,10 @@ model boundary
 
 ## Next actions
 
-1. 明天先巩固 MCP，再完成 Module 7 剩余的非 LLM 组件优化、LLM 优化旋钮、模型选择直觉、成本与延迟。
-2. 每个新概念继续按中英理解 → 知识检查 → 必要时最小实验推进；不把概念听过直接记为模块 Done。
-3. 每天学习收尾时同步更新 PROGRESS、README、CHANGELOG，并将可公开的概念、测试、报告和边界记录提交 GitHub；不上传私密对话、个人资料或课程完整转写。
+1. 维护作品集主页、README、PROGRESS、CHANGELOG 与图片版内容一致性。
+2. 每个后续实验继续记录：case count、denominator、failure rate、component attribution、severity、repair、regression result。
+3. 将业务层参数台账中的占位值替换为实测值前，先补齐业务侧数据来源与分母。
 4. 保留 Module 5 的 multi-agent 结果：当前小型合成集上可靠性超过 baseline，但协调开销更高，不能作为普适默认方案。
-5. 每个后续实验继续记录：case count、denominator、failure rate、component attribution、severity、repair、regression result。
-6. 继续保持 RestrictedExecutor 学习版边界，不扩展成生产级 Sandbox。
-6. Module 6–8 逐一学习并留下可运行 artifact；未学习的模块不提前标记 Done。
-7. 全部课程完成后，再启动“业务研究与决策证据助手”综合大工具项目。
+5. 继续保持 RestrictedExecutor 学习版边界，不扩展成生产级 Sandbox。
+6. Module 8 单独学习并留下可运行 artifact；未学习的模块不提前标记 Done。
+7. 全部课程和复盘完成后，再启动“业务研究与决策证据助手”综合大工具项目。

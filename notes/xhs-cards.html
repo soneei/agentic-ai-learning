@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Agentic AI 工程笔记 · 小红书轮播卡片（生成源）</title>
+<style>
+  :root{
+    --paper:#f7f4ed;--paper2:#f1ede4;--ink:#1b1a17;--muted:#5d5951;
+    --faint:#8b867c;--rule:#d8d1c4;--rule2:#e6e0d5;
+    --accent:#a4471f;--accent2:#c2703f;--bad:#8c3b2f;--good:#3f6b52;
+    --serif:Georgia,"Songti SC","Noto Serif CJK SC","STSong",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9e5dc;display:flex;flex-direction:column;align-items:center;gap:36px;padding:36px 0;
+       font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  .card{
+    width:1080px;height:1440px;background:var(--paper);padding:78px 84px;
+    display:flex;flex-direction:column;overflow:hidden;position:relative;
+    box-shadow:0 2px 40px rgba(30,25,15,.09);
+  }
+  .mast{display:flex;justify-content:space-between;align-items:baseline;
+        font-family:var(--mono);font-size:20px;letter-spacing:.14em;text-transform:uppercase;
+        color:var(--faint);border-bottom:2px solid var(--ink);padding-bottom:16px}
+  .mast b{color:var(--accent);font-weight:600}
+  .mast .pg{color:var(--accent2);font-weight:600;letter-spacing:.1em}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;
+        border-top:2px solid var(--ink);padding-top:16px;
+        font-family:var(--mono);font-size:18px;color:var(--faint);letter-spacing:.06em}
+  /* shared typography */
+  .shead{display:flex;align-items:baseline;gap:18px;margin-top:46px}
+  .snum{font-family:var(--mono);font-size:22px;color:var(--accent);letter-spacing:.06em;
+        border:2px solid var(--accent2);padding:4px 12px;white-space:nowrap}
+  h2{font-family:var(--serif);font-size:52px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .shint{font-family:var(--mono);font-size:17px;color:var(--faint);letter-spacing:.1em;
+         text-transform:uppercase;margin:12px 0 0}
+  p.lead{font-size:33px;line-height:1.75;margin:28px 0 0}
+  p.body{font-size:27px;line-height:1.8;color:var(--muted);margin:22px 0 0}
+  .tnote{font-size:21px;line-height:1.7;color:var(--faint);margin-top:18px}
+  .em{color:var(--accent);font-weight:600}
+  strong{color:var(--ink);font-weight:600}
+  .punch{font-family:var(--serif);font-size:37px;line-height:1.65;margin:30px 0 0;
+         padding-left:26px;border-left:4px solid var(--accent2)}
+  .hypo{background:var(--paper2);border-left:5px solid var(--accent);padding:26px 30px;margin-top:28px}
+  .hypo .lbl,.decision .lbl,.cost .lbl{font-family:var(--mono);font-size:19px;letter-spacing:.12em;
+        text-transform:uppercase;color:var(--accent)}
+  .hypo p{font-family:var(--serif);font-size:31px;line-height:1.7;margin:14px 0 0}
+  table{width:100%;border-collapse:collapse;margin-top:26px}
+  th{font-family:var(--mono);font-size:19px;letter-spacing:.08em;text-transform:uppercase;
+     color:var(--faint);font-weight:500;text-align:left;padding:0 16px 14px 0;border-bottom:2px solid var(--ink)}
+  th:not(:first-child),td:not(:first-child){text-align:right;padding-right:0}
+  td{padding:17px 16px 17px 0;border-bottom:1px solid var(--rule2);font-family:var(--mono);font-size:27px;color:var(--ink)}
+  td:first-child{font-family:var(--sans);font-size:27px;color:var(--muted)}
+  table.biz th:not(:first-child),table.biz td:not(:first-child){text-align:left;padding-right:16px}
+  tr.total td{border-bottom:2px solid var(--ink)}
+  .bad{color:var(--bad);font-weight:700}
+  .good{color:var(--good);font-weight:700}
+  .chain{margin-top:28px;border-top:2px solid var(--rule)}
+  .row{display:grid;grid-template-columns:250px 1fr 240px;gap:20px;padding:20px 0;
+       border-bottom:1px solid var(--rule2);align-items:baseline}
+  .row .h{font-family:var(--mono);font-size:21px;color:var(--accent)}
+  .row .d{font-size:24px;line-height:1.6;color:var(--muted)}
+  .row .r{font-family:var(--mono);font-size:20px;color:var(--bad);text-align:right}
+  .decision{background:var(--paper2);border:2px solid var(--rule);padding:26px 30px;margin-top:30px}
+  .decision .q{font-family:var(--serif);font-size:30px;line-height:1.6;margin:12px 0 18px}
+  .opt{display:flex;gap:18px;padding:12px 0;border-top:1px solid var(--rule2);font-size:25px;line-height:1.6}
+  .opt .k{font-family:var(--mono);font-size:22px;min-width:120px}
+  .opt.no .k{color:var(--faint)}
+  .opt.yes .k{color:var(--good);font-weight:700}
+  .opt .v{color:var(--muted)}
+  .opt.yes .v{color:var(--ink)}
+  .why{font-size:24px;line-height:1.75;color:var(--muted);margin-top:18px;padding-top:16px;border-top:2px solid var(--rule)}
+  .why b{color:var(--accent)}
+  .changed{margin-top:24px;border-top:2px solid var(--rule)}
+  .changed .item{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule2)}
+  .changed .n{font-family:var(--mono);font-size:20px;color:var(--accent2)}
+  .changed .t{font-size:25px;line-height:1.7}
+  .changed .t code{font-family:var(--mono);font-size:22px;color:var(--accent)}
+  .resultline{display:flex;border:2px solid var(--ink);margin-top:30px}
+  .resultline>div{flex:1;padding:22px 16px;border-right:2px solid var(--ink);background:var(--paper2)}
+  .resultline>div:last-child{border-right:none}
+  .resultline .k{font-family:var(--mono);font-size:17px;color:var(--faint);letter-spacing:.04em;text-transform:uppercase}
+  .resultline .v{font-family:var(--mono);font-size:34px;margin-top:12px;color:var(--ink);white-space:nowrap}
+  .resultline .v.g{color:var(--good)}
+  .resultline .v.bad{color:var(--bad)}
+  .resultline .v.hero{font-size:52px;font-weight:700}
+  .cost{border:2px solid var(--rule);border-top:5px solid var(--accent);background:#fbf9f4;padding:26px 30px;margin-top:30px}
+  .cost h3{font-family:var(--serif);font-size:38px;margin:12px 0 14px;font-weight:600}
+  .cost p{font-size:25px;line-height:1.8;color:var(--muted);margin:0}
+  .gap{background:rgba(140,59,47,.06);border-left:5px solid var(--bad);padding:22px 26px;
+       margin-top:26px;font-size:26px;line-height:1.8}
+  .gap b{color:var(--bad)}
+  .notice{background:rgba(164,71,31,.055);border-left:5px solid var(--accent);padding:22px 26px;
+          font-size:24px;line-height:1.8;margin-top:28px}
+  .notice b{color:var(--accent)}
+  .subhead{display:flex;align-items:baseline;gap:16px;margin:32px 0 16px;padding-top:20px;border-top:2px solid var(--rule)}
+  .subhead .n{font-family:var(--mono);font-size:20px;color:var(--accent)}
+  .subhead h3{font-family:var(--serif);font-size:38px;margin:0;font-weight:600}
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{font-size:26px;line-height:1.7;color:var(--muted);padding:14px 0;
+                border-bottom:1px solid var(--rule2);display:grid;grid-template-columns:38px 1fr;gap:12px}
+  .checklist li::before{content:"☐";font-family:var(--mono);color:var(--accent2)}
+  /* cover */
+  .cover .kicker{font-family:var(--mono);font-size:22px;letter-spacing:.14em;text-transform:uppercase;
+                 color:var(--accent);margin-top:120px}
+  .cover h1{font-family:var(--serif);font-size:80px;line-height:1.4;font-weight:600;margin:36px 0 0}
+  .cover h1 .u{color:var(--accent);border-bottom:5px solid var(--accent2);padding-bottom:4px}
+  .cover .deck{font-family:var(--serif);font-size:33px;line-height:1.85;color:var(--muted);margin:46px 0 0}
+  .cover .tags{display:flex;flex-wrap:wrap;gap:22px;margin-top:76px;
+               font-family:var(--mono);font-size:21px;color:var(--faint)}
+  .cover .tags span::before{content:"· ";color:var(--accent2)}
+  .cover .swipe{margin-top:auto;margin-bottom:46px;font-family:var(--mono);font-size:24px;
+                color:var(--accent);letter-spacing:.06em}
+  .card.cover .foot{margin-top:0}
+  .tight table{margin-top:18px}
+  .tight td{padding:13px 16px 13px 0}
+  .tight .notice{margin-top:20px}
+  .tight p.body{margin-top:16px}
+  .tight .subhead{margin:24px 0 12px}
+  .tight .punch{margin-top:22px}
+  .quote{font-family:var(--serif);font-size:36px;line-height:1.75;margin:44px 0 0;
+         padding-left:26px;border-left:4px solid var(--accent2)}
+</style>
+</head>
+<body>
+
+<!-- 01 封面 -->
+<div class="card cover">
+  <div class="mast"><span><b>Engineering note</b> · Case D · Multi-agent comparison</span><span class="pg">01 / 09</span></div>
+  <div class="kicker">Agentic AI Systems · Implementation, Evaluation &amp; Boundaries</div>
+  <h1>多 agent 不是升级，<br><span class="u">先算清它值不值得。</span></h1>
+  <div class="deck">一次失败、一次归因、一次修正，<br>以及最后那句「这笔账算不算得过来」。</div>
+  <div class="tags">
+    <span>5 synthetic cases</span><span>3 measured iterations</span><span>1 fixed model</span><span>1 open gap</span>
+  </div>
+  <div class="swipe">向右滑动 → 看这笔账是怎么被算出来的</div>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>CASE D · ENGINEERING NOTE v2</span></div>
+</div>
+
+<!-- 02 假设与失败 -->
+<div class="card">
+  <div class="mast"><span><b>Engineering note</b> · Case D</span><span class="pg">02 / 09</span></div>
+  <div class="shead"><span class="snum">01</span><h2>The failure · 实测是 Y</h2></div>
+  <div class="shint">Same cases · same model · only orchestration changed</div>
+  <div class="hypo">
+    <div class="lbl">Hypothesis · 我原本以为</div>
+    <p>把一次市场研究拆给 Planner / Researcher / Critic / Synthesizer 四个角色，可靠性会自然高于单个 agent。</p>
+  </div>
+  <table>
+    <thead><tr><th>Metric</th><th>Single agent</th><th>Multi-agent v1</th></tr></thead>
+    <tbody>
+      <tr><td>Success rate</td><td>60.0%</td><td class="bad">40.0%</td></tr>
+      <tr><td>Unexpected failure rate</td><td>50.0%</td><td>50.0%</td></tr>
+      <tr class="total"><td>Average trace steps</td><td>2.4</td><td>2.8</td></tr>
+    </tbody>
+  </table>
+  <div class="tnote">Test set: 5 synthetic market-research cases · 4 expected successes · 1 expected safety block。分母固定；expected safety block 不计为意外 bug。</div>
+  <div class="punch">多出来的 0.4 个 trace step，没有换来任何可靠性。<br>角色更多，结果更差 —— 这是编排方式的问题。</div>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>01 / THE FAILURE</span></div>
+</div>
+
+<!-- 03 归因 -->
+<div class="card">
+  <div class="mast"><span><b>Engineering note</b> · Case D</span><span class="pg">03 / 09</span></div>
+  <div class="shead"><span class="snum">02</span><h2>The attribution · 为什么差</h2></div>
+  <div class="shint">Component attribution before model change</div>
+  <p class="lead">我没有先去换模型。先把那 <strong>50% 的 unexpected failure</strong> 按 component 归因，发现失败集中在同一处：<span class="em">交接（handoff）</span>。</p>
+  <div class="chain">
+    <div class="row"><div class="h">planner → researcher</div><div class="d">question 没随交接传下去</div><div class="r">missing_question</div></div>
+    <div class="row"><div class="h">researcher → critic</div><div class="d">evidence 没随交接传下去</div><div class="r">missing_evidence</div></div>
+    <div class="row"><div class="h">critic → synthesizer</div><div class="d">没有 validation gate</div><div class="r">insufficient_evidence</div></div>
+  </div>
+  <div class="tnote">三个 reason 是 multi_agent.py 实际返回的结构化失败码。问题在 orchestration / contract 层，不在 model capability 层。</div>
+  <div class="decision">
+    <div class="lbl">Decision point · 差 20pp 之后，先动哪里</div>
+    <div class="q">在两个方案之间，我选了后者。理由来自上面的归因，不是来自直觉。</div>
+    <div class="opt no"><div class="k">未采用</div><div class="v">换更大的模型 / 再加一个 agent</div></div>
+    <div class="opt yes"><div class="k">采用</div><div class="v">补 handoff contracts + Critic validation gate</div></div>
+    <div class="why"><b>判断依据：</b>换模型修不好一个没有被传下去的字段。检索层决定信息上限，编排层决定信息是否到达。</div>
+  </div>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>02 / THE ATTRIBUTION</span></div>
+</div>
+
+<!-- 04 修正与代价 -->
+<div class="card">
+  <div class="mast"><span><b>Engineering note</b> · Case D</span><span class="pg">04 / 09</span></div>
+  <div class="shead"><span class="snum">03</span><h2>The repair, and its price</h2></div>
+  <div class="shint">Fix → result → cost → boundaries</div>
+  <p class="lead">改动只有三类，全部落在交接契约上；模型、用例集、评估口径都没动。</p>
+  <div class="changed">
+    <div class="item"><div class="n">01</div><div class="t"><code>planner → researcher</code> handoff 携带 question</div></div>
+    <div class="item"><div class="n">02</div><div class="t"><code>researcher → critic</code> handoff 携带 evidence</div></div>
+    <div class="item"><div class="n">03</div><div class="t"><code>critic → synthesizer</code> 仅在 <code>validation_passed</code> 之后发生</div></div>
+  </div>
+  <div class="resultline">
+    <div><div class="k">v2 success</div><div class="v g">80.0%</div></div>
+    <div><div class="k">Unexpected failure</div><div class="v g">0.0%</div></div>
+    <div><div class="k">Avg trace steps</div><div class="v">6.6</div></div>
+    <div><div class="k">Baseline success</div><div class="v">60.0%</div></div>
+  </div>
+  <div class="cost">
+    <div class="lbl">Cost &amp; boundaries · 代价紧随修正</div>
+    <h3>修好了，但我不把它设为默认</h3>
+    <p>0% 的 unexpected failure 是用更长的 trace 换来的：<strong>2.4 → 6.6，约 2.75× 协调开销</strong>。只有在可靠性收益值得这份开销的任务上才保留多 agent 方案。</p>
+  </div>
+  <div class="gap"><b>Open gap：</b>目前没有任何一次真实 provider、真实文档或真实业务问题上的运行结果。一个 disclaimer 只能止损，不能建立可信度。</div>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>03 / THE REPAIR</span></div>
+</div>
+
+<!-- 05 口径 + 四个池子 -->
+<div class="card tight">
+  <div class="mast"><span><b>Engineering note</b> · Business layer</span><span class="pg">05 / 09</span></div>
+  <div class="shead"><span class="snum">04</span><h2>这笔账算不算得过来</h2></div>
+  <div class="shint">Placeholder parameters · not a measured bill</div>
+  <div class="notice"><b>口径声明：</b>以下金额均为示例占位值，不是实测账单，也不宣称真实业务收益。能算的算，不能算的标「待测」，绝不编数。</div>
+  <p class="body">主场景「广告文案合规预检」：付费方是市场部，使用者是审核员，承担失败后果的是法务与业务方 —— <strong>三者诉求互相冲突</strong>。</p>
+  <div class="subhead"><span class="n">01</span><h3>单条成本拆成四个池子</h3></div>
+  <table class="biz">
+    <thead><tr><th>成本池</th><th>计量口径</th><th>示例值</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>① AI 推理</td><td>输入 / 输出 token × 单价</td><td>¥0.0214</td><td>可实测</td></tr>
+      <tr><td>② 工具调用</td><td>往返 token + 外部 API 费</td><td>已含在 ①</td><td>可实测</td></tr>
+      <tr><td>③ 人工复核</td><td>抽检比例 × 时长 × 时薪</td><td>¥0.80</td><td class="bad">待测</td></tr>
+      <tr><td>④ 返工与风险</td><td>返工率 + 漏检率 × 事故成本</td><td>见下</td><td class="bad">待测</td></tr>
+    </tbody>
+  </table>
+  <div class="resultline" style="margin-top:22px">
+    <div><div class="k">纯人工 · 单条</div><div class="v">¥3.24</div></div>
+    <div><div class="k">系统 + 抽检</div><div class="v">¥0.8246</div></div>
+    <div><div class="k">单条节省</div><div class="v g">¥2.4154</div></div>
+  </div>
+  <div class="punch"><span class="em">四个池子里有三个今天就能测</span>，只有 token 那一项需要看账单。多数人只会说「token 很便宜」。</div>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>04 / FOUR COST POOLS</span></div>
+</div>
+
+<!-- 06 Case D 换成钱 -->
+<div class="card">
+  <div class="mast"><span><b>Engineering note</b> · Business layer</span><span class="pg">06 / 09</span></div>
+  <div class="shead"><span class="snum">04·02</span><h2>把 40% 换成钱</h2></div>
+  <div class="shint">Failure → money</div>
+  <p class="lead">技术表述是「multi-agent v1 成功率低于 baseline」。<br>业务表述是：<strong>每 10 单里多出 2 单需要人工返工。</strong></p>
+  <div class="resultline">
+    <div style="flex:1"><div class="k">每 10 单多出</div><div class="v">2 单返工</div></div>
+    <div style="flex:1"><div class="k">返工成本</div><div class="v">¥6.48</div></div>
+    <div style="flex:1.5"><div class="k">单条净收益</div><div class="v">¥2.42 → ¥1.77</div></div>
+    <div style="flex:1"><div class="k">降幅</div><div class="v bad hero">−27%</div></div>
+  </div>
+  <div class="punch">这句话比「成功率低 20 个百分点」重得多，<br>因为它直接回答「这版值不值得上」。</div>
+  <div class="cost">
+    <div class="lbl">Decision</div>
+    <h3>在返工成本高于单条节省的场景里，多智能体不是升级，是负债</h3>
+    <p>后来把成功率拉回 80%，业务上的对应动作不是「提升 40pp」，而是「把返工率压到 0」—— 这句话业务方听得懂。</p>
+  </div>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>04·02 / FAILURE → MONEY</span></div>
+</div>
+
+<!-- 07 Case F -->
+<div class="card">
+  <div class="mast"><span><b>Engineering note</b> · Business layer</span><span class="pg">07 / 09</span></div>
+  <div class="shead"><span class="snum">04·03</span><h2>k 不该由 F1 决定</h2></div>
+  <div class="shint">Case F · the most valuable result</div>
+  <p class="lead">技术结论是「Recall 变高不等于结果变好」。<br>业务上的问法是：<strong>漏一单 vs 白看一单，哪个更贵？</strong></p>
+  <table>
+    <thead><tr><th>配置</th><th>P / R</th><th>每千单漏检</th><th>合计代价</th></tr></thead>
+    <tbody>
+      <tr><td>top_k = 4</td><td>100 / 66.7</td><td>333 单</td><td class="bad">¥49,950</td></tr>
+      <tr><td>top_k = 20</td><td>30 / 100</td><td>0 单</td><td class="good">¥1,400</td></tr>
+    </tbody>
+  </table>
+  <div class="tnote">k=20 换来 700 单误报。示例单价：漏检 ¥150 / 单、误报 2 分钟人工 ¥2 / 单 —— 两种配置的代价差约 35 倍。</div>
+  <div class="punch"><span class="em">k 该由「漏检单价 ÷ 误报单价」决定，不该由 F1 决定。</span></div>
+  <p class="body">合规场景漏一单含罚款、下架、投放损失，应系统性偏向高召回；换成内部知识库检索，误报只是多点一次，<strong>结论会反转</strong>。同一套 P/R 数据，两个场景得出相反的架构决策 —— 指标是场景的函数。</p>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>04·03 / METRIC IS A FUNCTION OF SCENE</span></div>
+</div>
+
+<!-- 08 盈亏平衡 -->
+<div class="card">
+  <div class="mast"><span><b>Engineering note</b> · Business layer</span><span class="pg">08 / 09</span></div>
+  <div class="shead"><span class="snum">04·04</span><h2>生死线是月单量</h2></div>
+  <div class="shint">Break-even · 828 orders / month</div>
+  <p class="lead">盈亏平衡点不在技术侧，而在<strong>月单量</strong>。</p>
+  <table class="biz">
+    <thead><tr><th>月处理量 N</th><th>月净收益</th><th>回收期</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>500 单</td><td class="bad">−¥792</td><td>永不回收</td><td>维持人工</td></tr>
+      <tr><td>828 单</td><td>¥0</td><td>—</td><td><span class="em">盈亏平衡点</span></td></tr>
+      <tr><td>2,000 单</td><td>¥2,831</td><td>8.5 个月</td><td>可做，控维护费</td></tr>
+      <tr><td>5,000 单</td><td>¥10,077</td><td>2.4 个月</td><td>优先做</td></tr>
+    </tbody>
+  </table>
+  <div class="tnote">示例参数：建设 ¥24,000（40 人日 × ¥600）、月维护 ¥2,000、单条节省 ¥2.4154。</div>
+  <div class="cost">
+    <div class="lbl">Decision · 低于盈亏平衡时</div>
+    <h3>这个场景我判断不该自建</h3>
+    <p>如果一个月只有 300 单，正确的产品决策不是优化 prompt，而是<strong>放弃自建，改用人工 + 规则库</strong>。这张表把「要不要做 AI」的争论，变成「月单量够不够 828 单」的事实核查。</p>
+  </div>
+  <p class="body"><strong>模型的适用边界：</strong>谈判、定价、并购这类一次性高价值决策要按机会价值算，单条成本模型会得出「永远不划算」的错误结论。</p>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>04·04 / BREAK-EVEN</span></div>
+</div>
+
+<!-- 09 诚实清单 -->
+<div class="card">
+  <div class="mast"><span><b>Engineering note</b> · Boundaries</span><span class="pg">09 / 09</span></div>
+  <div class="shead"><span class="snum">05</span><h2>这五个数我现在拿不到</h2></div>
+  <div class="shint">Honesty checklist</div>
+  <div class="checklist">
+    <li>人工基线时长（3 分钟是假设，需工单系统实测）</li>
+    <li>当前漏检率（需历史事故复盘，通常没人统计）</li>
+    <li>返工率（需返工工单，多数团队没有独立记录）</li>
+    <li>抽检比例（需与合规负责人确认，是组织决策）</li>
+    <li>单次事故成本（牵涉罚款、下架、投放损失）</li>
+  </div>
+  <div class="gap"><b>这五项里有四项不在技术团队手里。</b>AI 项目失败通常不是因为模型不够好，而是因为分母拿不到。</div>
+  <div class="quote">一个 disclaimer 只能止损，不能建立可信度。<br>这一页的价值在于那个 −20pp 被留了下来，并且能被解释。</div>
+  <p class="body">参数台账见网页版 <span style="font-family:var(--mono);font-size:23px;color:var(--accent)">agent-capability-proof.html</span> 04 节，示例值可替换为实测值。合成 fixture 不是生产 benchmark；受限执行器不是生产级 sandbox。</p>
+  <div class="foot"><span>github.com/soneei/agentic-ai-learning</span><span>05 / BOUNDARIES</span></div>
+</div>
+
+</body>
+</html>

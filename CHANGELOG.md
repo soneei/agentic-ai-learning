@@ -2,6 +2,11 @@
 
 ## 2026-12-18
 
+- 作品集主页完成业务层补充：新增“场景、成本与收益”章节，把架构证据翻译成单条成本、返工成本、漏检/误报单价和盈亏平衡点；所有金额明确标注为示例占位值，不宣称生产收益。
+- 新增 `notes/xhs-cards.html` 与 `notes/xhs/01.png`–`09.png`：面向小红书的 1080×1440 竖版轮播图；封面改为商业判断标题「多 agent 不是升级，先算清它值不值得」。
+- 更新 `README.md`、`PROGRESS.md`、`PORTFOLIO.md`、`INTERVIEW-PORTFOLIO.md`：Module 7 课程、实验、测试、复习和作品集收口均标记完成；Module 8 明确保持未开始。
+- 保留非声明：确定性合成实验不等于生产基准，学习版 executor 不等于生产 Sandbox，业务层参数不是实测账单；最终综合工具仍是课程复盘后的独立决策。
+
 - 新增 `INTERVIEW-PORTFOLIO.md`：面试导向的 Agent 工程作品集，采用案例叙事、数据证据、失败修复和面试问答结构。
 - README 增加 Interview Portfolio 与 Engineering Portfolio 双入口，区分面试阅读路径和详细工程证据。
 - 八课课程主线已完成（Module 1–7 已有概念、实验、测试和复习记录；Module 8 尚未开始）。
@@ -108,4 +113,4 @@
 - 实现 `manager_workflow.py`：Manager 根据中间结果检查、只重试失败或质量不足任务，并在 `max_retries=1` 后安全停止；新增 5 个 Manager 测试，覆盖正常、可恢复失败、质量不足和永久失败。
 - 实现 `end_to_end_regression.py`：把 Sequential、Parallel、Manager 放回同一完整任务流程，比较正常、可恢复失败和永久失败三种场景；新增 4 个回归测试。
 - 新增 `MANAGER-REPORT.txt` 与 `END-TO-END-REGRESSION.txt`。Module 6 实验目录总计 19 个测试通过；正常路径三种模式质量均 66.7%，Parallel 等效等待 7s，Manager 同样 7s 但协调开销更高；Manager 能恢复一次性失败且不重跑成功任务。
-- Module 6 工程闭环现已完成，用户已确认标记 Done；Module 7 明天开始，先做短衔接复习。
+- Module 6 工程闭环现已完成，用户已确认标记 Done；随后进入 Module 7。

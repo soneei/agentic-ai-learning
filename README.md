@@ -63,7 +63,7 @@ When opening a new course task, first read [`NEW-TASK-CONTEXT.md`](./NEW-TASK-CO
 
 ## Current status
 
-The first six course modules covered so far have produced these engineering artifacts:
+The first seven course modules covered so far have produced these engineering artifacts:
 
 - Direct Generation vs. Reflection
 - JSON Planning with branching decisions
@@ -74,7 +74,7 @@ The first six course modules covered so far have produced these engineering arti
 - Planning with Code Execution
 - Code as Action with a restricted local executor
 
-Modules 1–6 covered so far are complete for the current course materials. Module 6's engineering closure is complete: Manager workflow, failure boundaries, and end-to-end regression have been implemented and tested, and the user confirmed the module as Done. Module 7 is now in progress: MCP core and the deterministic WebSearch component-optimization experiment are complete; LLM optimization, model-selection evaluation, and cost/latency trade-offs are now being completed. Module 8 remains not started.
+Modules 1–7 covered so far are complete for the current course materials. Module 7's engineering closure is complete: MCP boundaries, deterministic WebSearch component optimization, LLM optimization notes, model-selection evaluation, cost/latency trade-offs, and the corresponding tests and reports have been recorded. Module 8 remains not started. The final integrated tool remains a separate post-course decision.
 
 ## Harness map
 
@@ -147,9 +147,9 @@ The discovery track may be discussed during a lesson when it helps understanding
 
 ## Current lesson: Module 7 MCP and component optimization
 
-Today's Module 7 scope is complete for the MCP core, but Module 7 itself remains in progress.
+Module 7 is complete for the current course materials. Its evidence is intentionally split across the protocol notes, deterministic component experiment, optimization review, and test reports below. Module 8 is not started.
 
-### Today: MCP core
+### MCP core
 
 - MCP (Model Context Protocol) standardizes how applications access external tools and data sources.
 - Without a shared standard, M applications integrating with N tools create repeated work close to `M × N`; with a shared protocol, the integration surface is approximately `M + N`.
@@ -168,7 +168,7 @@ Today's Module 7 scope is complete for the MCP core, but Module 7 itself remains
 - Model selection must use personal evals, traces, component-wise evals, and end-to-end evals rather than model reputation alone; the PII-redaction example illustrates instruction-following differences.
 - Production optimization separates quality from operational efficiency: establish quality first, then reduce latency and cost without violating the quality gate.
 
-Module 7 will be marked Done only after the remaining concepts are understood, recorded, and checked against the project’s test and documentation boundaries. Module 8 remains out of scope until then.
+Module 7 is marked Done for the current course materials because the concepts, notes, deterministic experiments, tests, and documentation boundaries are now recorded. Module 8 remains out of scope until it is separately studied.
 
 ### Closure result and next step
 
@@ -177,7 +177,8 @@ Module 7 will be marked Done only after the remaining concepts are understood, r
 - Normal-path quality is 66.7% for all three; Parallel reduces equivalent wait from 14s to 7s; Manager matches 7s but adds more coordination.
 - Manager uniquely recovers a one-time failure without rerunning successful independent tasks.
 - Module 6 is Done.
-- Module 7 is in progress: MCP core completed today; component optimization and production trade-offs remain for tomorrow.
+- Module 7 is Done: MCP core, component optimization, LLM optimization, model selection, and cost/latency trade-offs are documented and tested.
+- Module 8 has not been studied; it is not included in the portfolio claims.
 - Keep the long-term Agent Formation Research separate; do not start its experiment.
 
 ## Current lesson: Code as Action
@@ -265,6 +266,8 @@ single tool
 | Evaluation | [Error Analysis](./evaluations/) |
 | Error analysis study | [Component attribution and autonomy](./notes/04-error-analysis-and-autonomy.md) |
 | Multi-agent evaluation | [Baseline and team comparison](./labs/06-multi-agent-evaluation/) |
+| MCP and component optimization | [Module 7 lab](./labs/07-mcp-and-component-optimization/)；[LLM / model / cost notes](./notes/module-07-llm-model-cost-summary.md)；[Review QA](./notes/module-07-review-qa.md) |
+| Business-layer portfolio note | [Scenario and unit economics source](./notes/agent-capability-proof.html)；示例参数，不是生产 benchmark |
 | Harness / README plan | [Public project-inspired architecture plan](./notes/github-readme-optimization-plan.md) |
 | Lesson notes | [Reflection and Code as Action](./notes/03-reflection-code-as-action-summary.md) |
 | GitHub discovery | [Public-source research track](./notes/github-discovery-track.md) |

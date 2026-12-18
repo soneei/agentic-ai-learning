@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Case D · 小红书图集</title>
+<style>
+  :root{
+    --paper:#f7f4ed; --paper2:#f1ede4; --ink:#1b1a17; --muted:#5d5951; --faint:#8b867c;
+    --rule:#d8d1c4; --rule2:#e6e0d5; --accent:#a4471f; --accent2:#c2703f;
+    --bad:#8c3b2f; --good:#3f6b52;
+    --serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;
+    --sans:-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e5dc;font-family:var(--sans);display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0}
+  body.single{background:var(--paper);gap:0;padding:0;display:block}
+  .page{
+    width:1080px;height:1440px;background:var(--paper);color:var(--ink);
+    padding:92px 86px 0;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  body.single .page{box-shadow:none}
+
+  /* 页眉页脚 */
+  .hdr{display:flex;justify-content:space-between;align-items:baseline;
+       font-family:var(--mono);font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);
+       border-bottom:2px solid var(--ink);padding-bottom:16px}
+  .hdr b{color:var(--accent);font-weight:600}
+  .ftr{padding-bottom:54px;display:flex;justify-content:space-between;
+       font-family:var(--mono);font-size:18px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+  .ftr .pg{color:var(--accent)}
+
+  /* 编号 */
+  .num{font-family:var(--mono);font-size:20px;color:var(--accent);letter-spacing:.1em;
+       border:2px solid var(--accent2);padding:5px 14px;align-self:flex-start;margin-top:74px}
+  h2{font-family:var(--serif);font-size:66px;line-height:1.35;font-weight:600;letter-spacing:-.01em;margin-top:30px}
+  .lead{font-family:var(--serif);font-size:30px;line-height:1.95;color:var(--muted);margin-top:28px}
+  .punch{font-family:var(--serif);font-size:34px;line-height:1.8;margin-top:auto;margin-bottom:54px;
+         padding-left:26px;border-left:4px solid var(--accent2);color:var(--ink)}
+  .punch em{font-style:normal;color:var(--accent);font-weight:600}
+  .footnote{font-family:var(--mono);font-size:21px;line-height:1.9;color:var(--faint);letter-spacing:.04em;margin-top:44px}
+  .crit{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid var(--rule)}
+  .crit > div{padding:26px 22px 26px 0}
+  .crit > div + div{border-left:1px solid var(--rule2);padding-left:22px}
+  .crit .k{font-family:var(--mono);font-size:19px;letter-spacing:.12em;color:var(--accent)}
+  .crit .v{font-size:23px;line-height:1.7;color:var(--muted);margin-top:10px}
+  .cv .mid{font-family:var(--serif);font-size:38px;line-height:1.85;color:var(--muted);margin-top:82px;
+           padding-left:24px;border-left:4px solid var(--rule)}
+
+  /* 封面 */
+  .cv{padding-top:0}
+  .cv .top{display:flex;justify-content:space-between;align-items:baseline;
+           font-family:var(--mono);font-size:19px;letter-spacing:.2em;text-transform:uppercase;
+           color:var(--faint);border-bottom:2px solid var(--ink);padding:96px 0 16px}
+  .cv h1{font-family:var(--serif);font-size:82px;line-height:1.34;font-weight:600;letter-spacing:-.015em;margin-top:92px}
+  .cv .big{display:block;font-family:var(--serif);font-size:82px;line-height:1.34;font-weight:600;
+           letter-spacing:-.015em;color:var(--accent);border-bottom:5px solid var(--accent2);
+           padding-bottom:10px;margin-top:4px}
+  .cv .sub{font-family:var(--mono);font-size:23px;letter-spacing:.16em;color:var(--muted);margin-top:56px;text-transform:uppercase}
+  .cv .tag{margin-top:auto;margin-bottom:66px;display:flex;justify-content:space-between;align-items:flex-end;
+           font-size:23px;color:var(--muted);line-height:1.8}
+  .cv .tag .r{font-family:var(--mono);font-size:88px;color:var(--rule);letter-spacing:-.02em;line-height:1}
+
+  /* 引用块 */
+  .quote{font-family:var(--serif);font-size:42px;line-height:1.85;margin-top:46px;padding:40px 44px;
+         background:var(--paper2);border-left:5px solid var(--accent);color:var(--ink)}
+  .note{font-size:26px;line-height:1.95;color:var(--muted);margin-top:38px}
+
+  /* 大数字对比 */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:60px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .duo > div{padding:44px 40px 44px 0}
+  .duo > div + div{border-left:1px solid var(--rule);padding-left:44px}
+  .duo .k{font-family:var(--mono);font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .duo .v{font-family:var(--serif);font-size:118px;line-height:1.1;margin-top:12px;letter-spacing:-.03em}
+  .duo .v.bad{color:var(--bad)}
+  .duo .v.good{color:var(--good)}
+
+  /* 行式列表 */
+  .rows{margin-top:52px;border-top:1px solid var(--rule)}
+  .row{display:grid;grid-template-columns:300px 1fr;gap:26px;padding:30px 0;border-bottom:1px solid var(--rule2);align-items:baseline}
+  .row .h{font-family:var(--mono);font-size:23px;color:var(--accent);line-height:1.6}
+  .row .d{font-size:27px;line-height:1.7;color:var(--muted)}
+  .row .d code{font-family:var(--mono);font-size:23px;color:var(--bad);display:block;margin-top:8px}
+
+  /* 决策 */
+  .opt{margin-top:40px;border-top:1px solid var(--rule);padding-top:26px}
+  .opt .k{font-family:var(--mono);font-size:21px;letter-spacing:.1em}
+  .opt .v{font-size:30px;line-height:1.7;margin-top:12px}
+  .opt.no .k{color:var(--faint)} .opt.no .v{color:var(--faint);text-decoration:line-through}
+  .opt.yes .k{color:var(--good);font-weight:700} .opt.yes .v{color:var(--ink)}
+
+  /* 四格 */
+  .quad{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin-top:56px}
+  .quad > div{padding:34px 30px 34px 0;border-bottom:1px solid var(--rule2)}
+  .quad > div:nth-child(2n){border-left:1px solid var(--rule);padding-left:30px}
+  .quad .k{font-family:var(--mono);font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .quad .v{font-family:var(--serif);font-size:74px;line-height:1.2;margin-top:10px;letter-spacing:-.02em}
+  .quad .v.good{color:var(--good)}
+  .quad .v small{font-size:26px;font-family:var(--sans);color:var(--muted);letter-spacing:0}
+
+  /* 深色尾页 */
+  .dark{background:var(--ink);color:#f2ede2}
+  .dark .hdr{color:#8b867c;border-bottom-color:#f2ede2}
+  .dark .hdr b{color:#d08055}
+  .dark h1{font-family:var(--serif);font-size:84px;line-height:1.5;font-weight:600;margin-top:150px;letter-spacing:-.02em}
+  .dark h1 em{font-style:normal;color:#d08055}
+  .dark .sub{font-size:30px;line-height:1.9;color:#b5ae9f;margin-top:52px}
+  .dark .ftr{color:#756f63}
+  .dark .ftr .pg{color:#d08055}
+  .dark .link{font-family:var(--mono);font-size:24px;color:#b5ae9f;letter-spacing:.04em}
+  .dark .ask{font-family:var(--serif);font-size:38px;color:#f2ede2;margin-top:44px;line-height:1.7}
+  .dark .ask em{font-style:normal;color:#d08055}
+</style>
+</head>
+<body>
+
+<!-- 01 封面 -->
+<div class="page cv">
+  <div class="top"><span><b>Engineering note</b> · Case D</span><span>agentic-ai-learning</span></div>
+  <h1>我把一个 agent<br>拆成四个，</h1>
+  <span class="big">成功率从 60%<br>掉到 40%。</span>
+  <div class="sub">同一模型 · 同一组用例 · 只改了编排</div>
+  <div class="mid">角色更多，结果更差。<br>这不是随机波动，是编排方式的问题。</div>
+  <div class="tag">
+    <div>一次可复现的架构比较<br>8 页读完，含成本拆解</div>
+    <div class="r">−20pp</div>
+  </div>
+</div>
+
+<!-- 02 假设 -->
+<div class="page">
+  <div class="hdr"><span><b>Case D</b> · 假设</span><span>02 / 08</span></div>
+  <div class="num">01</div>
+  <h2>我原本以为</h2>
+  <div class="quote">把一次市场研究拆给 Planner / Researcher / Critic / Synthesizer 四个角色，可靠性会自然高于单个 agent。</div>
+  <div class="note">先写清假设，是为了让后面的失败有归因对象——被否掉的是这个架构假设，不是「模型不够聪明」。这两件事在复盘时常常被混在一起，而它们对应的修法完全不同。</div>
+  <div class="punch">没有一个明确的 X，<em>任何结果都能被解释成成功。</em></div>
+  <div class="ftr"><span>agentic-ai-learning</span><span class="pg">02</span></div>
+</div>
+
+<!-- 03 实测 -->
+<div class="page">
+  <div class="hdr"><span><b>Case D</b> · 实测</span><span>03 / 08</span></div>
+  <div class="num">02</div>
+  <h2>实测比基线更低</h2>
+  <div class="duo">
+    <div><div class="k">Single agent</div><div class="v">60.0%</div></div>
+    <div><div class="k">Four agents</div><div class="v bad">40.0%</div></div>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="h">意外失败率</div><div class="d">50.0% → 50.0%，没有变化</div></div>
+    <div class="row"><div class="h">平均 trace</div><div class="d">2.4 → 2.8 步，多绕了 0.4 步</div></div>
+    <div class="row"><div class="h">测试集</div><div class="d">5 个合成用例，分母固定，预期拦截不计为 bug</div></div>
+  </div>
+  <div class="punch">多出来的 0.4 个 trace step，<em>没有换来任何可靠性。</em></div>
+  <div class="ftr"><span>agentic-ai-learning</span><span class="pg">03</span></div>
+</div>
+
+<!-- 04 归因 -->
+<div class="page">
+  <div class="hdr"><span><b>Case D</b> · 归因</span><span>04 / 08</span></div>
+  <div class="num">03</div>
+  <h2>问题不在模型，在交接</h2>
+  <div class="rows">
+    <div class="row"><div class="h">planner → researcher</div><div class="d">问题没有随交接传下去<code>missing_question</code></div></div>
+    <div class="row"><div class="h">researcher → critic</div><div class="d">证据没有随交接传下去<code>missing_evidence</code></div></div>
+    <div class="row"><div class="h">critic → synthesizer</div><div class="d">没有验证闸门，低质量证据直接往后流<code>insufficient_evidence</code></div></div>
+  </div>
+  <div class="footnote">结构化失败码的价值：失败能被计数、被归因、被写进回归测试。</div>
+  <div class="punch">三个都是<em>编排层</em>返回的结构化失败码，不是能力不足。</div>
+  <div class="ftr"><span>agentic-ai-learning</span><span class="pg">04</span></div>
+</div>
+
+<!-- 05 决策 -->
+<div class="page">
+  <div class="hdr"><span><b>Case D</b> · 决策</span><span>05 / 08</span></div>
+  <div class="num">04</div>
+  <h2>差 20pp 之后，<br>先动哪一层</h2>
+  <div class="opt no"><div class="k">未采用</div><div class="v">换更大的模型 / 再加一个 agent</div></div>
+  <div class="opt yes"><div class="k">采用</div><div class="v">补 handoff 契约 + 加 validation gate，然后重跑同一组用例</div></div>
+  <div class="crit">
+    <div><div class="k">便宜</div><div class="v">改字段与提示，不动模型</div></div>
+    <div><div class="k">可逆</div><div class="v">契约能回滚</div></div>
+    <div><div class="k">可归因</div><div class="v">失败码正指在这层</div></div>
+  </div>
+  <div class="punch">换模型修不好一个<em>没有被传下去的字段</em>。检索层决定信息上限，编排层决定信息是否到达。</div>
+  <div class="ftr"><span>agentic-ai-learning</span><span class="pg">05</span></div>
+</div>
+
+<!-- 06 代价 -->
+<div class="page">
+  <div class="hdr"><span><b>Case D</b> · 修正</span><span>06 / 08</span></div>
+  <div class="num">05</div>
+  <h2>修好了，<br>但我不设它为默认</h2>
+  <div class="quad">
+    <div><div class="k">v2 成功率</div><div class="v good">80.0%</div></div>
+    <div><div class="k">意外失败</div><div class="v good">0.0%</div></div>
+    <div><div class="k">平均 trace</div><div class="v">6.6<small> 步</small></div></div>
+    <div><div class="k">协调开销</div><div class="v">2.75<small> ×</small></div></div>
+  </div>
+  <div class="footnote">Decision · 保留于有理由的任务，不作为 universal default。</div>
+  <div class="punch">0% 的意外失败，是用 <em>2.75 倍 trace</em> 换来的。只在可靠性收益值得这份开销的任务上保留。</div>
+  <div class="ftr"><span>agentic-ai-learning</span><span class="pg">06</span></div>
+</div>
+
+<!-- 07 换成钱 -->
+<div class="page">
+  <div class="hdr"><span><b>Case D</b> · 成本</span><span>07 / 08</span></div>
+  <div class="num">06</div>
+  <h2>换个问法：<br>这笔账算不算得过来</h2>
+  <div class="duo">
+    <div><div class="k">系统 · 单条</div><div class="v good">¥0.82</div></div>
+    <div><div class="k">纯人工 · 单条</div><div class="v">¥3.24</div></div>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="h">AI 推理</div><div class="d">¥0.0246 · 含 15% 重试，看账单就能测</div></div>
+    <div class="row"><div class="h">人工复核</div><div class="d">¥0.80 · 40% 抽检 × 2 分钟，问工单系统</div></div>
+    <div class="row"><div class="h">返工与风险</div><div class="d">按返工率与漏检率折算，问事故台账</div></div>
+  </div>
+  <div class="punch">重点不是省了 74.5%，是<em>四个池子里有三个今天就能测</em>。<br><span style="font-size:24px;color:#8b867c">示例参数，非实测账单</span></div>
+  <div class="ftr"><span>agentic-ai-learning</span><span class="pg">07</span></div>
+</div>
+
+<!-- 08 结论 -->
+<div class="page dark">
+  <div class="hdr"><span><b>Case D</b> · 结论</span><span>08 / 08</span></div>
+  <h1>多智能体的可靠性，<br>不来自「并行」，<br>来自<em>「约束」</em>。</h1>
+  <div class="sub">同一个模型、同一组用例，只加 handoff 契约与 validation gate，40% → 80%、意外失败归零。<br>反过来说：任何一次「我们上多 agent」的提议，都要先回答「加了哪条约束」。</div>
+  <div class="ask">月单量不到 828 单，正确决策是<em>不做</em>。<br>你会把 −20pp 留在首页吗？</div>
+  <div class="ftr"><span class="link">github.com/soneei/agentic-ai-learning</span><span class="pg">08</span></div>
+</div>
+
+<script>
+  const p = new URLSearchParams(location.search).get('p');
+  if (p) {
+    document.body.classList.add('single');
+    [...document.querySelectorAll('.page')].forEach((el, i) => { if (String(i + 1) !== p) el.remove(); });
+  }
+</script>
+</body>
+</html>

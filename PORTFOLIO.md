@@ -89,7 +89,20 @@ The experiment varies only `top_k`:
 
 This demonstrates why local component improvement must still be checked through end-to-end regression.
 
-## 6. Failure and safety boundaries
+## 6. Business decision layer
+
+The portfolio does not stop at architecture quality. It translates technical results into a decision model:
+
+- split per-item cost into inference, tool calls, human review, and rework/risk;
+- translate the Case D failure into rework cost rather than reporting only a percentage-point gap;
+- choose WebSearch `top_k` from the relative cost of missed cases versus false positives, not F1 alone;
+- calculate break-even volume and preserve the option not to build when the volume is too low.
+
+The current business-layer page uses explicit placeholder parameters. They are a reusable calculation template, not measured production economics. The open data gap is part of the evidence: most important denominators sit with operations, compliance, incident records, or finance rather than the model team.
+
+**Evidence:** [`notes/agent-capability-proof.html`](./notes/agent-capability-proof.html) · [XHS image cards](./notes/xhs/)
+
+## 7. Failure and safety boundaries
 
 The portfolio records the following boundaries rather than hiding them:
 
@@ -103,7 +116,7 @@ The portfolio records the following boundaries rather than hiding them:
 - synthetic results are not presented as production benchmarks;
 - external project ideas remain references until a separate experiment proves their value.
 
-## 7. Reproduction guide
+## 8. Reproduction guide
 
 Run a focused experiment:
 
@@ -116,7 +129,7 @@ python3 -m unittest discover \
 
 Run the earlier labs using the commands in each lab README. The project intentionally minimizes external dependencies and uses deterministic fixtures so that the reasoning and boundaries are reproducible.
 
-## 8. Limitations
+## 9. Limitations
 
 - Most experiments use synthetic or deterministic fixtures.
 - No claim is made that the measured values generalize to real providers or production traffic.
@@ -124,7 +137,7 @@ Run the earlier labs using the commands in each lab README. The project intentio
 - MCP concepts are demonstrated at the protocol/design level; real connector permissions and provider reliability require separate validation.
 - Multi-agent benefits depend on task structure and evaluation design.
 
-## 9. Design principles
+## 10. Design principles
 
 1. Identify the output before choosing evaluation criteria.
 2. Change one variable at a time.
@@ -134,6 +147,6 @@ Run the earlier labs using the commands in each lab README. The project intentio
 6. Compare against a baseline before claiming improvement.
 7. Prefer a safe, observable stop over a confident fabricated answer.
 
-## 10. Learning status
+## 11. Learning status
 
 Modules 1–7 are represented by documented artifacts and tests. Module 8 and the final integrated tool remain separate next steps; they are not silently included in this portfolio claim.
