@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-18
+
+- 八课课程主线已完成（Module 1–7 已有概念、实验、测试和复习记录；Module 8 尚未开始）。
+- 新增 `PORTFOLIO.md`，把 Reflection、Planning、Tool Use、Code as Action、Evaluation、Multi-agent、MCP 和组件优化整理为 Agent 工程能力矩阵。
+- README 新增作品集入口，明确项目主张、系统链路、可复现证据、失败与安全边界、限制条件和运行方式。
+- 作品集坚持不夸大：确定性合成实验不等于生产基准，学习版 executor 不等于生产 Sandbox，多 Agent 结果不外推为普适结论。
+
+
 ## 2026-12-08
 
 - 继续完成 Module 7。新增 `labs/07-mcp-and-component-optimization/` 的确定性 WebSearch 组件优化实验。

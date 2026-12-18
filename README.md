@@ -2,7 +2,7 @@
 
 A hands-on engineering project for studying agent design patterns and building reusable, reliable agentic systems.
 
-This repository is more than a learning log. Each lesson aims to produce a small artifact that can be run, inspected, reused, or extended by other learners and builders. It contains original notes, experiments, tests, failure analysis, reusable components, and design decisions. It does not publish private data or full course transcripts.
+This repository is more than a learning log: it is an Agentic AI engineering portfolio. Each lesson aims to produce a small artifact that can be run, inspected, reused, or extended by other learners and builders. It contains original notes, experiments, tests, failure analysis, reusable components, and design decisions. Start with the [portfolio overview](./PORTFOLIO.md) for the capability map and evidence. It does not publish private data or full course transcripts.
 
 ## What this project is about
 
@@ -13,6 +13,7 @@ The deeper goal is to learn the principles behind a lightweight **agent harness*
 ## Navigation
 
 - [Current status](#current-status)
+- [Portfolio overview](./PORTFOLIO.md)
 - [Harness map](#harness-map)
 - [Five-minute learner path](#five-minute-learner-path)
 - [Verified results](#verified-results)

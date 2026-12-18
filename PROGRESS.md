@@ -35,8 +35,9 @@
 
 ## Overall
 
-- Current stage: Module 7 收尾中；MCP 核心和 WebSearch 组件优化实验已完成，正在完成 LLM 优化、模型选择评估、成本与延迟，不提前混入 Module 8
-- Course progress: Module 1–6 已完成当前材料对应的主要概念、实验和测试；Module 7 已完成 MCP 和 WebSearch 组件优化实验，LLM 优化、模型选择评估、成本与延迟正在收尾；Module 8 尚未开始
+- Current stage: 八课课程内容已完成，当前进入作品集整理阶段；Module 8 尚未开始
+- Course progress: Module 1–7 已完成当前材料对应的主要概念、实验、测试和复习；Module 8 尚未开始
+- Portfolio stage: 已建立 `PORTFOLIO.md`，正在把各实验按 Agent 工程能力重新组织展示
 - Modules done: Module 1 Introduction and agentic workflows；Module 2 Reflection；Module 3 Tool use；Module 4 Practical tips for building agents / Evaluation；Module 5 Patterns for highly autonomous agents；Module 6 Component-level evaluation and agentic workflow benefits
 - Small-test rule: 每个课程小节完成一个小测试；每次实验覆盖正常场景和失败场景；全部课程完成后再进入综合大工具项目
 - Final project direction: 业务研究与决策证据助手（暂定，使用虚拟数据）
@@ -50,7 +51,7 @@
 - Project goal: learn by building reliable, reusable agentic systems through small, testable experiments
 - Project promise: every lesson should leave a runnable artifact, a test boundary, a failure record, and a reusable learning path
 - Learning scope: agent design patterns, planning, tool use, reflection, evaluation, controlled execution, and multi-agent systems
-- Last updated: 2026-12-02 17:50
+- Last updated: 2026-12-18 15:55
 
 ## Course modules
 
@@ -62,8 +63,8 @@
 | 4. Practical tips for building agents | Done | `evaluations/`、`labs/04-research-agent/`；Evaluation、Error Analysis、component attribution、Research Agent、量化指标 |
 | 5. Patterns for highly autonomous agents | Done | `labs/02-json-planning/`、`labs/05-code-as-action/`、`labs/06-multi-agent-evaluation/`；Planning with Code Execution、Code as Action、Critic validation gate、single-agent baseline 与 multi-agent 回归对比 |
 | 6. Component-level evaluation and agentic workflow benefits | Done | Component-level Evaluation、gold-standard、Precision/Recall/F1、Sequential/Parallel/Manager、正常/失败/边界测试、Manager Workflow、end-to-end regression；19 个 Module 6 测试通过 |
-| 7. MCP and component optimization | In progress | MCP 已完成；WebSearch `top_k` 组件优化实验和 5 个测试已完成；LLM 五种优化方法、模型选择评估、成本与延迟正在收尾 |
-| 8. Final course section | Not started | Module 7 全部完成并确认后再进入，不提前展开 |
+| 7. MCP and component optimization | Done | MCP、Resource/Tool、WebSearch `top_k` 组件优化、LLM 五种优化方法、模型选择评估、成本/延迟取舍；复习笔记与 5 个实验测试通过 |
+| 8. Final course section | Not started | 尚未学习；作品集收口完成后再单独开始 |
 
 ### Module 5 first comparison result
 
