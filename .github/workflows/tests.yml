@@ -1,0 +1,50 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The suites are dependency-free: standard library only, deterministic fixtures.
+      # Each directory is run as its own suite so a failure names the lab it came from.
+      # evaluations/ imports orchestrator from labs/03, so its PYTHONPATH carries both.
+      - name: Run all suites
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          run_suite () {
+            local dir="$1"
+            local extra_path="${2:-}"
+            local python_path="$PWD/$dir"
+            if [ -n "$extra_path" ]; then
+              python_path="$python_path:$PWD/$extra_path"
+            fi
+            echo "───── $dir"
+            PYTHONPATH="$python_path" python3 -m unittest discover \
+              -s "$PWD/$dir" -p "test_*.py" 2>&1 | tail -n 4
+          }
+
+          run_suite labs/02-json-planning
+          run_suite labs/03-tool-use-loop
+          run_suite labs/04-research-agent
+          run_suite labs/05-code-as-action
+          run_suite labs/06-multi-agent-evaluation
+          run_suite labs/07-mcp-and-component-optimization
+          run_suite evaluations labs/03-tool-use-loop
+
+          echo "───── labs/01-direct-generation-vs-reflection is a documentation-only experiment (no test suite)"

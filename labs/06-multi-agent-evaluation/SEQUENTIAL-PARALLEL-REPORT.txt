@@ -1,0 +1,27 @@
+Module 6 minimal experiment: Sequential vs Parallel
+
+Synthetic fixture
+- Independent tasks: ranking, news, price
+- Each returns 3 results, 2 valid and 1 noise
+- Summary task duration: 2.0 seconds
+- Task durations: ranking 3.0, news 5.0, price 4.0 seconds
+
+Normal path
+- Sequential schedule: ranking -> news -> price -> summary
+- Parallel schedule: ranking + news + price -> summary
+- Quality: both 6/9 = 66.7% valid results
+- Business steps: both 4 (three tasks plus summary)
+- Wait time: Sequential 14.0s; Parallel 7.0s
+- Coordination overhead: Sequential 0.0; Parallel 1.0 synthetic coordination unit
+- Interpretation: same fixture and quality; Parallel reduces dependency wait but adds coordination.
+
+Failure path: price task fails
+- Sequential stops at price after ranking and news; 4 valid results out of 6 returned
+- Parallel preserves ranking and news results while marking price failed; 4 valid results out of 6 returned
+- Both report one failed task; Parallel still requires partial-result policy and merge handling.
+
+Scope boundary
+- This is a deterministic learning experiment, not a real benchmark.
+- No network, LLM, or actual sleep is used.
+- Manager workflow and end-to-end regression are not completed by this experiment.
+- The next step requires review of this result before adding Manager or changing the fixture.

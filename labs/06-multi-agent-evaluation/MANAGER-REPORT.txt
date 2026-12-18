@@ -1,0 +1,28 @@
+Module 6 Manager workflow report
+
+Design
+- Manager dispatches the three independent tasks, checks intermediate results, retries only failed or insufficient tasks, and stops after max_retries=1.
+- A completed task with insufficient evidence is retried; success is not assumed from status alone.
+- Permanent failure after the bounded retry produces a partial result and unresolved failure; no complete report is fabricated.
+
+Cases
+1. Normal path
+- All tasks succeed on attempt 1.
+- Retry count: 0.
+- Summary runs once; 6 valid results.
+
+2. Recoverable failure
+- Price task fails on attempt 1 and succeeds on attempt 2.
+- Ranking and news remain at one attempt; price is the only retried task.
+- Final status completed; 6 valid results.
+
+3. Insufficient result quality
+- News returns one valid result instead of the minimum two.
+- Manager detects quality insufficiency, retries news only, and restores 6 valid results.
+
+4. Permanent failure
+- Price fails on attempt 1 and again on the bounded retry.
+- Manager stops with status partial and unresolved failure; summary is not dispatched.
+
+Key conclusion
+- Manager is not expected to be the fastest normal-path schedule. Its value is selective recovery and bounded stopping: it repairs the failed node without rerunning successful independent work, and it refuses to pretend that an unresolved task succeeded.

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt intuition：拆解一个优秀 Agent 提示词</title>
+<style>
+:root{--ink:#1f2937;--muted:#667085;--line:#d9dee8;--blue:#185fa5;--blue-bg:#eef6ff;--green:#0f6e56;--green-bg:#e9f7f1;--amber:#854f0b;--amber-bg:#fff6df;--paper:#fff;--page:#f5f7fb}
+*{box-sizing:border-box} body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.page{width:min(900px,calc(100% - 32px));margin:32px auto;background:var(--paper);padding:54px 64px 60px;border:1px solid #e7eaf0;box-shadow:0 12px 34px rgba(31,41,55,.08)}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--blue);font-weight:700;text-transform:uppercase}.title{font-size:34px;line-height:1.2;margin:12px 0 10px;letter-spacing:-.03em}.subtitle{color:var(--muted);font-size:16px;margin:0 0 30px}.rule{height:3px;background:var(--blue);width:70px;margin:22px 0 30px}
+h2{font-size:21px;line-height:1.3;margin:34px 0 12px}h3{font-size:16px;margin:22px 0 8px}.lead{font-size:18px;line-height:1.65;font-weight:600;margin:22px 0;padding:18px 22px;background:var(--blue-bg);border-left:4px solid var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.card{border:1px solid var(--line);border-radius:10px;padding:18px 20px}.card h3{margin-top:0}.blue{background:var(--blue-bg);border-color:#b8d5f2}.green{background:var(--green-bg);border-color:#b6e3d1}.amber{background:var(--amber-bg);border-color:#efd294}
+pre{margin:12px 0;padding:16px 18px;background:#f7f8fa;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#263241}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f0f2f5;padding:2px 5px;border-radius:4px;color:#334155}.tag{display:inline-block;padding:3px 9px;margin:2px 4px 2px 0;border-radius:999px;background:#eef2f7;color:#425466;font-size:13px}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}.step{padding:10px 14px;border:1px solid #b8d5f2;border-radius:8px;background:var(--blue-bg);font-weight:600;font-size:14px}.arrow{color:var(--blue);font-weight:700}.note{color:var(--muted);font-size:14px}.footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:650px){.page{width:calc(100% - 18px);padding:32px 24px 40px;margin:9px auto}.title{font-size:28px}.grid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:6px}}
+@media print{body{background:#fff}.page{width:100%;margin:0;border:0;box-shadow:none;padding:28px 34px}.card{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="eyebrow">Prompt intuition drill · OpenHands</div>
+  <h1 class="title">拆解一个优秀的 Agent 提示词</h1>
+  <p class="subtitle">从公开开源工程中，学习 Prompt 如何定义边界、流程与验证。</p>
+  <div class="rule"></div>
+
+  <p class="lead">好提示词不是写得长，而是让 Agent 清楚：<br>做什么、什么时候做、按什么规则做、做到什么算完成、怎么避免出错。</p>
+
+  <h2>案例：OpenHands 的 frontend-development skill</h2>
+  <p>来源：<code>All-Hands-AI/OpenHands</code> · <code>.agents/skills/frontend-development/SKILL.md</code></p>
+  <pre>name: frontend-development
+description: This skill should be used when the user asks to ...
+
+Workflow
+1. Read references/guide.md
+2. Classify every new string
+3. Give durable state one owner
+4. Preserve lazy-loading boundaries
+5. Verify static mock mode
+6. Add focused behavioral coverage</pre>
+
+  <h2>为什么它是一个好 Prompt？</h2>
+  <div class="grid">
+    <section class="card blue"><h3>1 · 触发条件 Trigger</h3><p>它先说明什么类型的任务应该使用这套能力，而不是宣称“什么都能做”。</p><p class="note">Scope first: 先划边界，再开始行动。</p></section>
+    <section class="card green"><h3>2 · 执行步骤 Workflow</h3><p>它把“注意代码质量”变成可执行的 6 个步骤，Agent 可以逐项检查。</p><p class="note">Abstract advice → concrete actions</p></section>
+    <section class="card amber"><h3>3 · 约束 Constraints</h3><p>它要求状态只有一个 owner、保留懒加载边界、避免不安全的共享行为。</p><p class="note">Good prompts say what not to break.</p></section>
+    <section class="card blue"><h3>4 · 验证 Verification</h3><p>它要求验证 mock mode，并为受影响的关键行为补测试。</p><p class="note">Done ≠ written; done = verified.</p></section>
+  </div>
+
+  <h2>它没有把所有规则塞进主 Prompt</h2>
+  <div class="flow"><div class="step">短主 Prompt</div><div class="arrow">→</div><div class="step">需要时读取 guide</div><div class="arrow">→</div><div class="step">渐进披露细节</div></div>
+  <p><strong>Progressive disclosure</strong>：主提示词保持短而清楚，复杂规则放进 reference 文件，需要时再读取。这样既不丢约束，也不让 Agent 一开始被大量细节淹没。</p>
+
+  <h2>可复用的 Prompt 公式</h2>
+  <pre>触发条件 Trigger
+→ 任务边界 Scope
+→ 执行步骤 Workflow
+→ 禁止事项 Constraints
+→ 验证方式 Verification
+→ 参考资料 References</pre>
+  <p><span class="tag">Trigger</span><span class="tag">Scope</span><span class="tag">Workflow</span><span class="tag">Constraints</span><span class="tag">Verification</span><span class="tag">References</span></p>
+
+  <h2>普通写法 vs. 优秀写法</h2>
+  <div class="grid">
+    <section class="card"><h3>普通写法</h3><p>帮我改一下前端，要注意质量。</p><p class="note">问题：目标、范围、步骤和完成标准都不清楚。</p></section>
+    <section class="card green"><h3>优秀写法</h3><p>当任务涉及 React、TypeScript、路由或共享状态时使用。先读取开发指南，确认状态唯一归属，保留懒加载边界，使用 mock 模式验证，并为关键行为补测试。</p><p class="note">Scope + workflow + constraints + verification</p></section>
+  </div>
+
+  <h2>今天的关键结论</h2>
+  <p class="lead">Read other people's prompts → analyze why they work → build your own model intuition.</p>
+  <p>我们不是复制别人的 Prompt，而是观察优秀工程师如何做任务分解、设置边界、处理失败并验证结果。</p>
+
+  <h2>你的 10 分钟练习</h2>
+  <ol><li>指出这个 Prompt 最强的部分：Trigger、Workflow、Constraints 还是 Verification？</li><li>用自己的话解释：它为什么没有只写一句“注意代码质量”？</li><li>为一个你熟悉的任务，写出同样的 6 段结构。</li></ol>
+
+  <div class="footer"><span>Agentic AI Learning · Module 7</span><span>建议：浏览器打开后截图保存</span></div>
+</main>
+</body>
+</html>

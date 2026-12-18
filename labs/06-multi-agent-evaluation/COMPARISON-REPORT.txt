@@ -1,0 +1,27 @@
+Single-agent baseline vs multi-agent team
+
+Test set: 5 synthetic market-research cases
+Expected-success cases: 4
+
+Metric                         Single agent   Multi-agent v2
+Success rate                   60.0%          80.0%
+Unexpected failure rate        50.0%          0.0%
+Average trace steps            2.4            6.6
+
+Single-agent attribution       single_agent: 2 (100.0%)
+Multi-agent attribution        none (0 unexpected failures)
+
+What changed
+------------
+The team now uses explicit communication contracts and validation gates:
+- planner -> researcher handoff carries a question; planner can use an inferred question
+- researcher -> critic handoff carries evidence; researcher can use verified fallback evidence
+- critic -> synthesizer handoff occurs only after validation passes
+
+Decision
+--------
+On this same synthetic test set, the improved multi-agent team exceeds the baseline on success rate and unexpected failure rate: 80% vs 60%, and 0% vs 50%. It costs more trace steps (6.6 vs 2.4), so it should be retained only for tasks where the quality/reliability gain justifies the coordination overhead. It is not a universal default.
+
+Limitation
+----------
+This deterministic learning experiment does not measure real model quality, latency, token cost, or factual accuracy. The result is an architectural comparison method, not a production benchmark. A larger and more varied test set is required before a production decision.

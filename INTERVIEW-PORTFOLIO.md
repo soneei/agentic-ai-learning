@@ -5,7 +5,7 @@
 > I do not treat an agent as a chatbot with a longer prompt.
 > I treat it as a system that must make decisions, call tools, expose traces, survive failure, and prove improvement.
 
-[GitHub repository](https://github.com/soneei/agentic-ai-learning) · [Engineering portfolio](./PORTFOLIO.md) · [Learning progress](./PROGRESS.md)
+[GitHub repository](https://github.com/soneei/agentic-ai-learning) · [Course overview](./notes/course-overview.html) · [Module 1–8 checklist](./notes/module-capability-checklist.html) · [Engineering portfolio](./PORTFOLIO.md) · [Learning progress](./PROGRESS.md)
 
 ---
 

@@ -62,6 +62,15 @@ def analyze(cases: List[Dict[str, object]]) -> Dict[str, object]:
         by_step[f["step"]] = by_step.get(f["step"], 0) + 1
 
     ranked = sorted(by_step.items(), key=lambda kv: -kv[1])
+    expected_success_count = sum(1 for case in cases if case["should_succeed"])
+    failure_rate = len(failures) / len(cases) if cases else 0.0
+    unexpected_failure_rate = (
+        len(failures) / expected_success_count if expected_success_count else 0.0
+    )
+    component_share = {
+        step: count / len(failures) if failures else 0.0
+        for step, count in ranked
+    }
 
     top = None
     if ranked:
@@ -74,7 +83,11 @@ def analyze(cases: List[Dict[str, object]]) -> Dict[str, object]:
 
     return {
         "total_cases": len(cases),
+        "expected_success_count": expected_success_count,
         "failure_count": len(failures),
+        "failure_rate": failure_rate,
+        "unexpected_failure_rate": unexpected_failure_rate,
+        "component_share": component_share,
         "failures": failures,
         "freq_by_step": dict(ranked),
         "top_priority": top,  # 错误最多、该先改的组件

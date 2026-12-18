@@ -1,0 +1,25 @@
+Module 6 end-to-end regression
+
+Same full task, same synthetic fixture, three schedules.
+
+Normal path
+- Sequential: quality 66.7%, 4 business steps, 14s wait, 0 coordination units
+- Parallel: quality 66.7%, 4 business steps, 7s wait, 1 coordination unit
+- Manager: quality 66.7%, 8 trace steps, 7s wait, 3 coordination units
+
+Recoverable failure: price fails once, then succeeds
+- Sequential: partial, quality 66.7%, 1 failure
+- Parallel: partial, quality 66.7%, 1 failure
+- Manager: completed, quality 66.7%, 10 trace steps, 7s wait, 4 coordination units
+- Manager recovered by retrying only the failed task; successful tasks were not rerun.
+
+Permanent failure: price fails through bounded retry
+- Sequential: partial, no fabricated complete report
+- Parallel: partial, no fabricated complete report
+- Manager: partial, 1 unresolved failure, no summary dispatch
+
+Regression conclusion
+- Local scheduling improvement did not change normal-path quality on this deterministic fixture.
+- Parallel reduced wait time from 14s to 7s but added coordination.
+- Manager matched Parallel's normal-path wait time and added more coordination, while uniquely recovering the one-time failure and enforcing bounded stopping.
+- This is evidence for the synthetic fixture only, not a universal benchmark.

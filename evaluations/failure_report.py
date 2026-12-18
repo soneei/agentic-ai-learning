@@ -29,9 +29,9 @@ def build_cases() -> List[Dict[str, object]]:
                                      "metrics": {"revenue": [1, 2]}},
          "should_succeed": True, "fault": "故意删掉 unit 字段"},
         {"name": "暴涨暴跌 ①", "data": {**good_data(), "metrics": {"revenue": [100, 300, 50]}},
-         "should_succeed": True, "fault": "故意造 +200% 涨幅和 -83% 跌幅"},
+         "should_succeed": False, "fault": "故意造 +200% 涨幅和 -83% 跌幅（预期拦截）"},
         {"name": "暴涨暴跌 ②", "data": {**good_data(), "metrics": {"net_profit": [10, 40, 5]}},
-         "should_succeed": True, "fault": "故意造 +300% 涨幅和 -87% 跌幅"},
+         "should_succeed": False, "fault": "故意造 +300% 涨幅和 -87% 跌幅（预期拦截）"},
     ]
     return cases
 
@@ -45,7 +45,10 @@ def generate_report() -> str:
 
     lines = []
     lines.append("总样本：%d" % result["total_cases"])
-    lines.append("识别出失败：%d" % result["failure_count"])
+    lines.append("预期成功样本：%d" % result["expected_success_count"])
+    lines.append("识别出意外失败：%d" % result["failure_count"])
+    lines.append("全部样本失败率：%.1f%%" % (result["failure_rate"] * 100))
+    lines.append("预期成功样本中的意外失败率：%.1f%%" % (result["unexpected_failure_rate"] * 100))
     lines.append("")
     lines.append("=== 失败归因明细 ===")
     for f in result["failures"]:
@@ -54,7 +57,8 @@ def generate_report() -> str:
     lines.append("")
     lines.append("=== 频次统计 ===")
     for step, count in result["freq_by_step"].items():
-        lines.append("- %s：%d 次" % (step, count))
+        lines.append("- %s：%d 次（占意外失败 %.1f%%）" % (
+            step, count, result["component_share"][step] * 100))
     lines.append("")
     top = result["top_priority"]
     lines.append("=== 优先修 ===")

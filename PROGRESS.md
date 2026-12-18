@@ -1,8 +1,8 @@
 # Learning progress
 
-## 最新状态：Module 7 已完成，Module 8 未开始（2026-12-18）
+## 最新状态：Module 1–8 已完成，进入作品集收束（2026-12-18）
 
-> **Module 1–7 已完成当前课程材料对应的概念、实验、测试、复习和文档闭环；今天进入作品集整理。Module 8 尚未学习，不提前标记完成。**
+> **Module 1–8 已完成当前课程材料对应的概念、实验、复习和作品集文档闭环；今天完成课程级总览与能力清单。这里的“完成”指课程学习与总结完成，不等于综合工具已经上线。**
 
 ### 今日学习内容
 
@@ -21,9 +21,9 @@
 - 成本与延迟：先守质量门槛，再优化调用次数、token、并行度、缓存和模型路由。
 - 作品集业务层：把技术失败翻译成返工成本、漏检/误报单价和盈亏平衡点；示例参数明确标注为占位值。
 
-以上内容均已记录到对应笔记、实验报告和作品集页面；Module 8 仍未开始。
+以上内容均已记录到对应笔记、实验报告和作品集页面；全课程回看与作品集收束已产出 `notes/course-overview.html` 与 `notes/module-capability-checklist.html` 两份综述文档。
 
-### 后续计划：进入作品集整理，不提前展开 Module 8
+### 后续计划：进入作品集整理，把 1–7 拼成综合工具属于独立计划
 
 1. 作品集入口与主页叙事保持一致：先 non-claims，再展示 Case D 失败→归因→修正与业务成本。
 2. 将业务层章节的示例参数替换为实测值前，保留“待测”状态，不把占位数字当作真实收益。
@@ -32,8 +32,8 @@
 
 ## Overall
 
-- Current stage: 八课课程内容已完成，当前进入作品集整理阶段；Module 8 尚未开始
-- Course progress: Module 1–7 已完成当前材料对应的主要概念、实验、测试和复习；Module 8 尚未开始
+- Current stage: 八课课程内容与课程级作品集总结已完成，当前进入作品集收束与后续综合工具决策阶段
+- Course progress: Module 1–8 已完成当前材料对应的主要概念、实验、复习和总结
 - Portfolio stage: 已建立 `PORTFOLIO.md`，正在把各实验按 Agent 工程能力重新组织展示
 - Modules done: Module 1 Introduction and agentic workflows；Module 2 Reflection；Module 3 Tool use；Module 4 Practical tips for building agents / Evaluation；Module 5 Patterns for highly autonomous agents；Module 6 Component-level evaluation and agentic workflow benefits
 - Small-test rule: 每个课程小节完成一个小测试；每次实验覆盖正常场景和失败场景；全部课程完成后再进入综合大工具项目
@@ -41,7 +41,7 @@
 - Learning upgrade: 从单次生成、固定工具和 JSON 计划，升级到对象感知 Reflection、Tool Use Loop、component-level Evaluation、Research Agent、Code as Action、安全执行边界、multi-agent 评估和轻量 Agent Harness 原理
 - GitHub practice: 研究优秀开源工程中的 README、架构、工具注册、测试和错误处理结构，不复制课程原文或私有数据；公开 GitHub 惊喜先登记为候选输入，必须经用户确认、合成实验和回归测试后才能迁移
 - Discovery track: 已确认课程中的 Xin Yao Wang 对应公开作者 Xingyao Wang（GitHub: `xingyaoww`）；建立 `notes/github-discovery-track.md`
-- Current focus: Module 1–7 已完成，当前进行作品集整理与证据收口；Module 8 尚未开始。Harness 只作为跨课程的理解框架，不提前做平台化迁移。当前改进版 multi-agent 在小型合成集上超过 baseline，但暂不把它视为普适默认方案，也不推进生产级 Sandbox
+- Current focus: Module 1–7 已有可运行 artifact 与测试，当前进行作品集整理与证据收口；全课程回看已收成两份综述文档，把 1–7 拼成综合工具属于后续独立计划。Harness 只作为跨课程的理解框架，不提前做平台化迁移。当前改进版 multi-agent 在小型合成集上超过 baseline，但暂不把它视为普适默认方案，也不推进生产级 Sandbox
 - Course-first boundary: 八节课程和整体复盘完成前，Andrew Ng、Xingyao Wang、DeepSeek Harness 等公开项目只作为“惊喜彩蛋”和参考资料，不改变主项目架构、不新增迁移实验
 - Post-course gate: Module 8 完成后，先做全课程总结，再由用户确认候选启发；只有通过虚拟数据、失败边界、回归测试和证据比较，才允许纳入正式项目
 
@@ -147,14 +147,14 @@
 - LLM 优化：Prompt、Few-shot、模型选择、任务拆解/Reflection、Fine-tuning；模型选择需 personal evals、traces、component-wise eval 和 end-to-end eval。
 - 成本与延迟：质量门槛优先，再优化 token、调用次数、并行度、缓存和路由。
 - 作品集业务层：单条成本四池、Case D 返工成本、Case F 漏检/误报单价、828 单盈亏平衡；占位参数已明确标注，不宣称真实业务收益。
-- Module 7 已完成当前材料对应的工程闭环并标记 Done；Module 8 尚未开始。
+- Module 7 已完成当前材料对应的工程闭环并标记 Done；Module 8 完成课程回看与作品集收束。
 
 ### 作品集整理计划
 
 1. 维护作品集主页、README 与业务层图片版的内容一致性。
 2. 将参数台账中的占位值替换为实测值前，先补齐业务侧数据来源与分母。
 3. 运行全量测试并记录通过数、失败归因和推送状态。
-4. Module 8 单独学习；Agent Formation 继续保持独立。
+4. 课程主体已完成；下一步是否启动综合工具，需另行设计和确认。Agent Formation 继续保持独立。
 
 ## Quantitative learning record
 

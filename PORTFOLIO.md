@@ -2,7 +2,7 @@
 
 ## 1. Project summary
 
-This repository is a hands-on portfolio of reliable agentic-system engineering. It turns the major design patterns from Andrew Ng's Agentic AI course into small, deterministic, testable experiments.
+This repository is a hands-on portfolio of reliable agentic-system engineering. Start with the [course overview](./notes/course-overview.html) for the full Module 1–8 arc, then use the [Module 1–8 capability checklist](./notes/module-capability-checklist.html) to inspect each lesson. It turns the major design patterns from Andrew Ng's Agentic AI course into small, deterministic, testable experiments.
 
 The project is not a collection of prompts. It demonstrates how to:
 
@@ -149,4 +149,4 @@ Run the earlier labs using the commands in each lab README. The project intentio
 
 ## 11. Learning status
 
-Modules 1–7 are represented by documented artifacts and tests. Module 8 and the final integrated tool remain separate next steps; they are not silently included in this portfolio claim.
+Modules 1–8 are represented by documented course notes, experiments, tests, and portfolio synthesis. The final integrated tool remains a separate next step; completing the course does not silently claim that the integrated tool is already built.

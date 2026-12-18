@@ -9,8 +9,8 @@ class FailureReportTests(unittest.TestCase):
         cases = build_cases()
         clean = [{k: v for k, v in c.items() if k != "fault"} for c in cases]
         result = analyze(clean)
-        # 7 个样本里故意注入 5 个错（3 缺字段 + 2 异常数据）
-        self.assertEqual(result["failure_count"], 5)
+        # 7 个样本里注入 3 个真正失败 + 2 个预期拦截
+        self.assertEqual(result["failure_count"], 3)
         self.assertEqual(result["total_cases"], 7)
 
     def test_attribution_distribution(self):
@@ -19,8 +19,9 @@ class FailureReportTests(unittest.TestCase):
         result = analyze(clean)
         self.assertEqual(result["freq_by_step"], {
             "read_dataset": 3,
-            "check_data_quality": 2,
         })
+        self.assertAlmostEqual(result["unexpected_failure_rate"], 3 / 5)
+        self.assertAlmostEqual(result["component_share"]["read_dataset"], 1.0)
 
     def test_top_priority_is_read_dataset(self):
         cases = build_cases()
@@ -40,6 +41,8 @@ class FailureReportTests(unittest.TestCase):
         text = generate_report()
         self.assertIn("优先修", text)
         self.assertIn("read_dataset", text)
+        self.assertIn("预期成功样本中的意外失败率", text)
+        self.assertIn("60.0%", text)
 
 
 if __name__ == "__main__":

@@ -19,8 +19,9 @@ class ResearchAgentTests(unittest.TestCase):
     def test_reflection_passed_clean_report(self):
         self.assertTrue(self.pipeline["reflection"]["all_pass"])
 
-    def test_evaluation_found_five_failures(self):
-        self.assertEqual(self.pipeline["evaluation"]["failure_count"], 5)
+    def test_evaluation_found_three_unexpected_failures(self):
+        # Two abnormal-data cases are expected safety blocks, not unexpected failures.
+        self.assertEqual(self.pipeline["evaluation"]["failure_count"], 3)
 
     def test_report_contains_all_three_sections(self):
         text = format_full_report(self.pipeline)

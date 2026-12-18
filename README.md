@@ -1,5 +1,7 @@
 # Agentic AI Learning
 
+[![tests](https://github.com/soneei/agentic-ai-learning/actions/workflows/tests.yml/badge.svg)](https://github.com/soneei/agentic-ai-learning/actions/workflows/tests.yml)
+
 A hands-on engineering project for studying agent design patterns and building reusable, reliable agentic systems.
 
 This repository is more than a learning log: it is an Agentic AI engineering portfolio. Each lesson aims to produce a small artifact that can be run, inspected, reused, or extended by other learners and builders. It contains original notes, experiments, tests, failure analysis, reusable components, and design decisions. For an interview-ready narrative, start with the [Interview Portfolio](./INTERVIEW-PORTFOLIO.md); for the detailed capability map and evidence, see the [Engineering Portfolio](./PORTFOLIO.md). It does not publish private data or full course transcripts.
@@ -13,6 +15,8 @@ The deeper goal is to learn the principles behind a lightweight **agent harness*
 ## Navigation
 
 - [Current status](#current-status)
+- [Course overview](./notes/course-overview.html)
+- [Module 1–8 capability checklist](./notes/module-capability-checklist.html)
 - [Interview portfolio](./INTERVIEW-PORTFOLIO.md)
 - [Engineering portfolio](./PORTFOLIO.md)
 - [Harness map](#harness-map)
@@ -74,7 +78,7 @@ The first seven course modules covered so far have produced these engineering ar
 - Planning with Code Execution
 - Code as Action with a restricted local executor
 
-Modules 1–7 covered so far are complete for the current course materials. Module 7's engineering closure is complete: MCP boundaries, deterministic WebSearch component optimization, LLM optimization notes, model-selection evaluation, cost/latency trade-offs, and the corresponding tests and reports have been recorded. Module 8 remains not started. The final integrated tool remains a separate post-course decision.
+Modules 1–7 carry the runnable artifacts and tests for the current portfolio scope. Module 7's engineering closure includes MCP boundaries, deterministic WebSearch component optimization, LLM optimization notes, model-selection evaluation, cost/latency trade-offs, and corresponding tests and reports. The final review step is recorded as synthesis documents — [course overview](./notes/course-overview.html) and [capability checklist](./notes/module-capability-checklist.html) — rather than as another code module; an integrated tool that combines Modules 1–7 is a separate follow-up plan and is not claimed here.
 
 ## Harness map
 
@@ -122,6 +126,22 @@ observation -> trace -> evaluation
 
 This path is intentionally deterministic and dependency-light. It teaches the runtime principles before introducing external model APIs or a larger framework.
 
+## Run the full suite
+
+Standard library only, no installs. 75 tests across 7 runnable suites; `labs/01` is a documentation-only experiment and has no test suite.
+
+```bash
+for d in labs/0{2..7}-*; do
+  PYTHONPATH="$d" python3 -m unittest discover -s "$d" -p 'test_*.py' || exit 1
+done
+
+# evaluations imports orchestrator from labs/03, so both paths are needed
+PYTHONPATH="evaluations:labs/03-tool-use-loop" \
+  python3 -m unittest discover -s evaluations -p 'test_*.py'
+```
+
+CI runs exactly these commands on every push and pull request ([workflow](./.github/workflows/tests.yml)), and the badge at the top reflects that run rather than a local claim.
+
 ## Verified results
 
 | Experiment | Evidence | Result |
@@ -147,7 +167,7 @@ The discovery track may be discussed during a lesson when it helps understanding
 
 ## Current lesson: Module 7 MCP and component optimization
 
-Module 7 is complete for the current course materials. Its evidence is intentionally split across the protocol notes, deterministic component experiment, optimization review, and test reports below. Module 8 is not started.
+Module 7 is complete for the current materials. Its evidence is intentionally split across the protocol notes, deterministic component experiment, optimization review, and test reports below.
 
 ### MCP core
 
@@ -168,7 +188,7 @@ Module 7 is complete for the current course materials. Its evidence is intention
 - Model selection must use personal evals, traces, component-wise evals, and end-to-end evals rather than model reputation alone; the PII-redaction example illustrates instruction-following differences.
 - Production optimization separates quality from operational efficiency: establish quality first, then reduce latency and cost without violating the quality gate.
 
-Module 7 is marked Done for the current course materials because the concepts, notes, deterministic experiments, tests, and documentation boundaries are now recorded. Module 8 remains out of scope until it is separately studied.
+Module 7 is marked Done for the current materials because the concepts, notes, deterministic experiments, tests, and documentation boundaries are recorded. The integrated tool that would combine Modules 1–7 into one system is a separate follow-up plan.
 
 ### Closure result and next step
 
@@ -178,7 +198,7 @@ Module 7 is marked Done for the current course materials because the concepts, n
 - Manager uniquely recovers a one-time failure without rerunning successful independent tasks.
 - Module 6 is Done.
 - Module 7 is Done: MCP core, component optimization, LLM optimization, model selection, and cost/latency trade-offs are documented and tested.
-- Module 8 has not been studied; it is not included in the portfolio claims.
+- Portfolio scope stops at Module 7; the integrated tool is a follow-up plan and is not part of these claims.
 - Keep the long-term Agent Formation Research separate; do not start its experiment.
 
 ## Current lesson: Code as Action

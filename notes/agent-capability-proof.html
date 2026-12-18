@@ -72,6 +72,17 @@
   .rule .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
   .rule p{font-family:var(--serif);font-size:21px;line-height:1.6;margin:10px 0 0;color:var(--ink)}
   .rule small{display:block;font-size:12.5px;line-height:1.8;color:var(--muted);margin-top:12px}
+  /* ---------- orientation ---------- */
+  .orient{margin-top:26px;border-top:1px solid var(--rule)}
+  .orient .r{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:10px 0;border-bottom:1px solid var(--rule2);align-items:baseline}
+  .orient .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .orient .v{font-size:12.5px;line-height:1.7;color:var(--muted)}
+  .orient .v b{color:var(--ink);font-weight:600}
+  /* ---------- coverage table ---------- */
+  table.cov th,table.cov td{text-align:left;padding-right:16px}
+  table.cov td{padding:11px 16px 11px 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  table.cov td:first-child{color:var(--ink);font-weight:600;font-family:var(--sans);font-size:13px}
+  table.cov .ev{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
   /* ---------- sections ---------- */
   section{margin-top:52px}
   .shead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
@@ -223,7 +234,7 @@
 <div class="sheet">
 
   <div class="mast">
-    <span><b>Engineering note</b> · Case D · Multi-agent comparison</span>
+    <span><b>Engineering note</b> · Agentic systems · 8 experiments / 2 samples</span>
     <span>agentic-ai-learning / 2026-12-18</span>
   </div>
 
@@ -234,6 +245,12 @@
   </div>
   <div class="byline">
     <span>5 synthetic cases</span><span>3 measured iterations</span><span>1 fixed model</span><span>1 open gap</span>
+  </div>
+
+  <div class="orient">
+    <div class="r"><div class="k">Who</div><div class="v"><b>独立完成的个人项目</b>：代码、测试、报告、决策记录全部开源，无外部依赖。</div></div>
+    <div class="r"><div class="k">Target</div><div class="v">AI 产品 / 商业分析 / 财务 BP —— 需要把技术结果翻译成业务决策的岗位。</div></div>
+    <div class="r"><div class="k">Read</div><div class="v">深度样本 01（架构判断）→ 八组实验覆盖 → 样本 02（指标选择）→ 这笔账算不算得过来。</div></div>
   </div>
 
   <div class="tldr">
@@ -261,7 +278,7 @@
     </table>
     <div class="tnote">
       Test set: 5 synthetic market-research cases · 4 expected successes · 1 expected safety block.
-      分母固定；expected safety block 不计为意外 bug。来源：<span style="font-family:var(--mono);font-size:11.5px">PROGRESS.md</span> 的 Module 5 首次对比记录。
+      分母固定；expected safety block 不计为意外 bug。来源：<span style="font-family:var(--mono);font-size:11.5px">PROGRESS.md</span> 的首次对比记录。
     </div>
     <div class="punch">多出来的 0.4 个 trace step，没有换来任何可靠性。<br>角色更多，结果更差 —— 这不是随机波动，是编排方式的问题。</div>
   </section>
@@ -334,8 +351,43 @@
     </div>
   </section>
 
+  <section>
+    <div class="shead"><span class="snum">04</span><h2>Coverage · 这一页之外，还做了什么</h2><span class="shint">EIGHT EXPERIMENTS · ONE CONCLUSION EACH</span></div>
+    <p class="lead">Case D 是一个样本，不是全部。八组实验各留下一条结论，每一组都能单独运行、单独看证据；表里只取其中最硬的一句。</p>
+    <table class="cov">
+      <thead><tr><th>能力域</th><th>当时的问题</th><th>留下的一条结论</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td>01 Reflection</td><td>让模型检查自己，有用吗</td><td>自我批评是假设，执行结果才是证据</td><td class="ev">labs/01</td></tr>
+        <tr><td>02 Planning</td><td>计划该写死在代码里，还是交给模型</td><td>分支与停止条件必须显式，否则无法判断走错</td><td class="ev">labs/02</td></tr>
+        <tr><td>03 Tool Use</td><td>模型怎么拿到外部能力</td><td>注册表路由 + 观察 + trace + 有界停止</td><td class="ev">labs/03</td></tr>
+        <tr><td>04 Research workflow</td><td>几个模式能拼成一条流水线吗</td><td>工具、反思、评估可以串成确定性流水线</td><td class="ev">labs/04</td></tr>
+        <tr><td>05 Code as Action</td><td>让模型写代码，安全吗</td><td>受限执行器是学习版，不是沙箱</td><td class="ev">labs/05</td></tr>
+        <tr><td>06 Multi-agent</td><td>多角色是否更可靠</td><td>收益来自约束，不来自角色数量</td><td class="ev">labs/06</td></tr>
+        <tr><td>07 MCP &amp; 组件优化</td><td>局部调优能带来整体提升吗</td><td>局部最优必须过端到端回归</td><td class="ev">labs/07</td></tr>
+        <tr><td>08 Evaluation</td><td>失败该怎么算</td><td>分母与结构化失败码，先于换模型</td><td class="ev">evaluations/</td></tr>
+      </tbody>
+    </table>
+    <div class="tnote">合计 75 个测试、7 个可运行套件；01 行是记录型实验，没有独立测试文件，它的 reflection 判据由 04 行的 5 个用例守着。Case D 展开的是第 06 行那条结论。</div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">05</span><h2>Sample 02 · 召回更高，结果更差</h2><span class="shint">CASE F · ONE VARIABLE · FIXED GOLD STANDARD</span></div>
+    <p class="lead">同一套评估流程里的第二个反直觉结果：只改检索返回条数 <span style="font-family:var(--mono);font-size:13px">top_k</span>，其余一切不动。</p>
+    <table>
+      <thead><tr><th>配置</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+      <tbody>
+        <tr><td>top_k = 4</td><td>100.0%</td><td>66.7%</td><td class="good">80.0%</td></tr>
+        <tr><td>top_k = 10</td><td>40.0%</td><td>66.7%</td><td>50.0%</td></tr>
+        <tr class="total"><td>top_k = 20</td><td class="bad">30.0%</td><td class="good">100.0%</td><td class="bad">46.2%</td></tr>
+      </tbody>
+    </table>
+    <div class="tnote">召回从 66.7% 一路提到 100%，F1 却从 80.0% 掉到 46.2%。分母固定、Gold-standard 固定，只动一个变量。</div>
+    <div class="punch">所以 <span class="em">k 不该由 F1 决定</span>，该由「漏检单价 ÷ 误报单价」决定。<br>
+      合规场景漏一单含罚款与下架，内部检索误报只是多点一次 —— 同一套 P/R 数据，结论会反转。</div>
+  </section>
+
   <section id="business">
-    <div class="shead"><span class="snum">04</span><h2>The business layer · 这笔账算不算得过来</h2><span class="shint">PLACEHOLDER PARAMETERS · NOT A MEASURED BILL</span></div>
+    <div class="shead"><span class="snum">06</span><h2>The business layer · 这笔账算不算得过来</h2><span class="shint">PLACEHOLDER PARAMETERS · NOT A MEASURED BILL</span></div>
 
     <div class="notice">
       <b>口径声明 / Basis of calculation：</b>本节所有金额均为示例占位值，不是实测账单，也不是对真实业务收益的宣称。
@@ -343,7 +395,7 @@
     </div>
 
     <p class="lead">
-      前三节回答的是「架构好不好」。这一节换一个问法：<strong>这笔账算不算得过来</strong>。
+      前面几节回答的是「架构好不好」。这一节换一个问法：<strong>这笔账算不算得过来</strong>。
       以「广告文案合规预检」为主场景：付费方是市场部，使用者是合规审核员，承担失败后果的是法务与业务方 ——
       三者诉求互相冲突（少看 / 快上 / 不漏），<span class="em">这个冲突本身就是产品要解决的核心问题</span>。
     </p>
@@ -464,7 +516,6 @@
     <div class="shead"><span class="snum">—</span><h2>Supporting views · 旁证</h2><span class="shint">NOT INDEPENDENT VALIDATIONS</span></div>
     <div class="support">
       <div class="s"><div class="k">Case E · Scheduling</div><div class="v">同一 fixture 上换调度模式（Sequential / Parallel / Manager）。三行 66.7% 是 fixture property，不是对它的三次确认。见 <a href="../labs/06-multi-agent-evaluation/END-TO-END-REGRESSION.txt">END-TO-END-REGRESSION.txt</a></div></div>
-      <div class="s"><div class="k">Case F · top_k</div><div class="v">同一 Gold-standard 与下游摘要流程上换 k 值，观察 P/R/F1 与噪声。见 <a href="../labs/07-mcp-and-component-optimization/COMPONENT-OPTIMIZATION-REPORT.txt">COMPONENT-OPTIMIZATION-REPORT.txt</a></div></div>
       <div class="s"><div class="k">Manager workflow</div><div class="v">只重试失败或质量不足的节点、retry budget 耗尽后有界停止。见 <a href="../labs/06-multi-agent-evaluation/MANAGER-REPORT.txt">MANAGER-REPORT.txt</a></div></div>
     </div>
   </section>
@@ -481,12 +532,16 @@
       <a href="../PORTFOLIO.md">PORTFOLIO.md</a> · <a href="../INTERVIEW-PORTFOLIO.md">INTERVIEW-PORTFOLIO.md</a> ·
       <a href="../PROGRESS.md">PROGRESS.md</a> · <a href="../README.md">README.md</a>
     </div>
-    <pre>PYTHONPATH="labs/06-multi-agent-evaluation" python3 -m unittest discover \
+    <pre># 一个套件
+PYTHONPATH="labs/06-multi-agent-evaluation" python3 -m unittest discover \
   -s "labs/06-multi-agent-evaluation" -p "test_*.py"      <b># Ran 19 tests · OK</b>
 
-cd agentic-ai-learning &amp;&amp; for d in labs/0{1,2,3,4,5,6,7}-* evaluations; do
-  PYTHONPATH="$(pwd)/$d" python3 -m unittest discover -s "$(pwd)/$d" -p "test_*.py"
-done                                                          <b># 75 tests · 8 suites · all OK</b></pre>
+# 全部 7 个可运行套件（CI 每次 push 跑同一组命令）
+for d in labs/0{2..7}-*; do
+  PYTHONPATH="$d" python3 -m unittest discover -s "$d" -p "test_*.py" || exit 1
+done
+PYTHONPATH="evaluations:labs/03-tool-use-loop" \
+  python3 -m unittest discover -s evaluations -p "test_*.py"   <b># 75 tests · all OK</b></pre>
   </section>
 
   <footer>
@@ -496,7 +551,7 @@ done                                                          <b># 75 tests · 8
     </div>
     <div class="fs">
       github.com/soneei/agentic-ai-learning<br>
-      Case D · engineering note v2<br>
+      Case D + Case F · engineering note v3<br>
       2026-12-18
     </div>
   </footer>
